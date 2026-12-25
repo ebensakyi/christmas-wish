@@ -9,14 +9,20 @@
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
     <meta name="description"
         content="Create super catchy, animated wax-sealed greeting cards for Christmas, New Year, Birthdays & CEOs. Share in 10 seconds — zero sign-up.">
-    <meta property="og:title" content="Wishful — Open Your Animated Wax-Sealed Card 💌✨">
+    <meta property="og:title" content="Wishful — Open Your Animated Holiday Card 💌✨">
     <meta property="og:description"
-        content="Someone sent you an animated card with built-in music &amp; a secret P.S. Tap the wax seal to open &amp; pass the joy! #WishfulChallenge">
+        content="Someone sent you a personal animated greeting card with music &amp; a secret P.S. Safe to open — no login or sign-up needed!">
+    <meta property="og:image"
+        content="https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_Lights_and_Bokeh.jpg?width=1200">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="800">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Wishful — Animated Greeting Cards 💌✨">
+    <meta name="twitter:title" content="Wishful — Open Your Animated Holiday Card 💌✨">
     <meta name="twitter:description"
-        content="Tap the wax seal to open your animated holiday card &amp; pass the joy! #WishfulChallenge">
+        content="Someone sent you a personal animated greeting card with music &amp; a secret P.S. Safe, instant &amp; no login needed!">
+    <meta name="twitter:image"
+        content="https://commons.wikimedia.org/wiki/Special:FilePath/Christmas_Lights_and_Bokeh.jpg?width=1200">
     <meta name="theme-color" content="#165b46">
     <meta name="author" content="easakyi.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2570,6 +2576,49 @@
             border-color: #6d28d9;
         }
 
+        .share-preview-card {
+            display: flex;
+            gap: 11px;
+            align-items: flex-start;
+            background: #fff;
+            border: 1px solid #d9e8de;
+            border-radius: 12px;
+            padding: 10px;
+            margin: 9px 0 11px;
+        }
+
+        .share-preview-thumb {
+            width: 82px;
+            height: 55px;
+            border-radius: 8px;
+            object-fit: cover;
+            flex: 0 0 auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+        }
+
+        .share-preview-text {
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: #293c33;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 92px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .share-btn.img-share {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            flex-basis: 100%;
+            padding: 10px 12px;
+        }
+
+        .share-btn.img-share:hover {
+            background: #0f4535;
+        }
+
         /* Recipient "Show Off / Share That You Got a Card" Strip */
         .flex-share-box {
             width: 100%;
@@ -2980,16 +3029,21 @@
 
                 <div class="result" id="result">
                     <div class="result-head">
-                        <span>🎉 Your animated card link is ready!</span>
+                        <span>🎉 Ready to send (with preview &amp; warm message!)</span>
                     </div>
-                    <div class="shareurl" id="urlBox"></div>
+                    <div class="share-preview-card">
+                        <img class="share-preview-thumb" id="sharePreviewThumb" alt="Card preview">
+                        <div class="share-preview-text" id="shareMsgPreview"></div>
+                    </div>
+                    <div class="shareurl" id="urlBox" style="display:none"></div>
                     <div class="share-actions">
-                        <button type="button" class="share-btn" id="copyBtn">📋 Copy Link</button>
+                        <button type="button" class="share-btn img-share" id="shareImgBtn">🖼️ Share Card Image +
+                            Message</button>
+                        <button type="button" class="share-btn" id="copyBtn">📋 Copy Message + Link</button>
                         <button type="button" class="share-btn short-btn" id="shortenBtn">✂️ Shorten URL</button>
                         <a class="share-btn wa" id="waShareBtn" target="_blank" rel="noopener">💬 WhatsApp</a>
                         <a class="share-btn xbtn" id="xShareBtn" target="_blank" rel="noopener">𝕏 Post</a>
                         <button type="button" class="share-btn story" id="storyPngBtn">📸 9:16 Story</button>
-                        <button type="button" class="share-btn" id="nativeShareBtn">↗ Share</button>
                     </div>
                     <div class="challenge-banner">
                         <span>🔥 <strong>#WishfulChallenge:</strong> Drop in 3 chats or post your 9:16 Story!</span>
@@ -3920,7 +3974,7 @@
         /* =========================================================
            5. HIGH-RES PNG EXPORT (LANDSCAPE + 9:16 STORY — ZERO BACKEND)
            ========================================================= */
-        function downloadCardPng(data, format = 'card') {
+        function renderCardCanvas(data, format = 'card') {
             const tpl = getTemplate(data.design);
             const isStory = format === 'story';
             const W = isStory ? 1080 : 1200;
@@ -4038,12 +4092,58 @@
             ctx.font = `700 ${isStory ? 25 : 18}px "Plus Jakarta Sans", sans-serif`;
             ctx.fillText(isStory ? `${data.seal || tpl.seal || '💌'}  #WishfulChallenge · Make yours free at wishful.` : `${data.seal || tpl.seal || '💌'}  wishful.`, cx, H - (isStory ? 150 : 64));
 
+            return c;
+        }
+
+        function downloadCardPng(data, format = 'card') {
+            const isStory = format === 'story';
+            const c = renderCardCanvas(data, format);
             const a = document.createElement('a');
             a.download = `wishful-${isStory ? 'story-' : ''}${(data.to || 'card').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
             a.href = c.toDataURL('image/png');
             a.click();
             showToast(isStory ? '📸 9:16 Story PNG downloaded! Ready to post.' : '⬇ Card PNG downloaded!');
             FX.burst(window.innerWidth / 2, window.innerHeight / 2, 40);
+        }
+
+        function buildFriendlyShareText(data, url, chain) {
+            const tpl = getTemplate(data.design);
+            const greeting = data.headline || tpl.headline || 'Season’s Greetings';
+            const sender = data.from ? data.from : 'Someone special';
+            const rawMsg = (data.message || '').trim();
+            const snippet = rawMsg
+                ? `\n"${rawMsg.length > 88 ? rawMsg.slice(0, 85).trim() + '…' : rawMsg}"\n`
+                : '\n';
+            const chainNote = chain && chain > 1 ? ` (Pass-the-Joy Chain #${chain})` : '';
+            return `${data.seal || tpl.seal || '🎄'} ${greeting}, ${data.to || 'Friend'}! ✨\n\n${sender} made a personal animated greeting card with music just for you:${snippet}\n💌 Open your card (safe, no login needed)${chainNote}:\n${url}`;
+        }
+
+        async function shareCardWithImage(data, url, chain) {
+            StatsTracker.trackShared();
+            const text = buildFriendlyShareText(data, url, chain);
+            const canvas = renderCardCanvas(data, 'card');
+            try {
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                const file = new File([blob], `wishful-${(data.to || 'card').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`, { type: 'image/png' });
+                if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                    await navigator.share({
+                        title: `💌 A holiday card for ${data.to || 'you'}`,
+                        text,
+                        files: [file]
+                    });
+                    return;
+                }
+            } catch (err) {
+                if (err && err.name === 'AbortError') return;
+            }
+            // Desktop fallback: save preview image + copy warm message & link together
+            const a = document.createElement('a');
+            a.download = `wishful-${(data.to || 'card').toLowerCase().replace(/[^a-z0-9]+/g, '-')}.png`;
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+            try { await navigator.clipboard.writeText(text); } catch { }
+            showToast('🖼️ Card image saved + warm message copied! Drop both into WhatsApp.');
+            FX.burst(window.innerWidth * 0.72, window.innerHeight * 0.65, 35);
         }
 
         function buildShareUrl(compact) {
@@ -4511,12 +4611,12 @@
                     lastQcData = { to: toVal, from: qcFrom.value.trim(), message: qcMsg.value.trim(), design: qcDesign, seal: qTpl.seal };
                     container.querySelector('#qcUrlBox').textContent = shareLink;
                     container.querySelector('#qcResult').classList.add('show');
-                    const viralText = `💌 I just sent you an animated Christmas & New Year card, ${toVal}! Tap the wax seal to open (Pass-the-Joy Chain #${chain + 1}): ${shareLink}`;
+                    const viralText = buildFriendlyShareText(lastQcData, shareLink, chain + 1);
                     container.querySelector('#qcWaBtn').href = `https://wa.me/?text=${encodeURIComponent(viralText)}`;
                     container.querySelector('#qcXBtn').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(viralText)}`;
                     FX.burst(window.innerWidth / 2, window.innerHeight * 0.65, 65);
                     StatsTracker.trackCreated();
-                    showToast('🔥 Link ready! Share it to keep the chain going!');
+                    showToast('🔥 Warm invite & link ready to send!');
                 });
 
                 container.querySelector('#qcShortenBtn').addEventListener('click', async () => {
@@ -4525,8 +4625,7 @@
                     const short = await shortenPublicUrl(box.textContent, btn);
                     if (short) {
                         box.textContent = short;
-                        const toVal = qcTo.value.trim() || 'Friend';
-                        const viralText = `💌 I just sent you an animated Christmas & New Year card, ${toVal}! Tap the wax seal to open (Pass-the-Joy Chain #${chain + 1}): ${short}`;
+                        const viralText = buildFriendlyShareText(lastQcData || { to: qcTo.value.trim(), design: qcDesign }, short, chain + 1);
                         container.querySelector('#qcWaBtn').href = `https://wa.me/?text=${encodeURIComponent(viralText)}`;
                         container.querySelector('#qcXBtn').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(viralText)}`;
                         btn.textContent = '✓ Shortened';
@@ -4538,8 +4637,9 @@
 
                 container.querySelector('#qcCopyBtn').addEventListener('click', async () => {
                     const link = container.querySelector('#qcUrlBox').textContent;
+                    const friendly = buildFriendlyShareText(lastQcData || { to: qcTo.value.trim(), design: qcDesign }, link, chain + 1);
                     StatsTracker.trackShared();
-                    try { await navigator.clipboard.writeText(link); showToast('📋 Copied! Send it now.'); } catch { showToast('Copy the link above'); }
+                    try { await navigator.clipboard.writeText(friendly); showToast('📋 Warm message + link copied!'); } catch { showToast('Copy the link above'); }
                 });
                 container.querySelector('#qcStoryBtn').addEventListener('click', () => {
                     StatsTracker.trackShared();
@@ -4547,12 +4647,7 @@
                 });
                 container.querySelector('#qcNativeBtn').addEventListener('click', async () => {
                     const link = container.querySelector('#qcUrlBox').textContent;
-                    StatsTracker.trackShared();
-                    if (navigator.share) {
-                        try { await navigator.share({ title: '💌 An animated card for you!', text: 'Tap the wax seal to open your Wishful card!', url: link }); } catch { }
-                    } else {
-                        container.querySelector('#qcCopyBtn').click();
-                    }
+                    if (lastQcData) shareCardWithImage(lastQcData, link, chain + 1);
                 });
 
                 container.querySelector('#openFullStudioBtn').addEventListener('click', () => {
@@ -5052,14 +5147,30 @@
                 const shortenBtn = document.getElementById('shortenBtn');
                 shortenBtn.textContent = '✂️ Shorten URL';
                 shortenBtn.disabled = false;
-                const viralShareText = `💌 I made an animated card for you, ${d.to}! Tap the wax seal to open: ${shareHref}`;
-                document.getElementById('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent(viralShareText)}`;
-                document.getElementById('xShareBtn').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(viralShareText)}`;
+
+                const updateStudioShare = (href) => {
+                    const friendlyText = buildFriendlyShareText(d, href, studioChain);
+                    document.getElementById('shareMsgPreview').textContent = friendlyText;
+                    document.getElementById('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent(friendlyText)}`;
+                    document.getElementById('xShareBtn').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(friendlyText)}`;
+                };
+                updateStudioShare(shareHref);
+                try {
+                    document.getElementById('sharePreviewThumb').src = renderCardCanvas(d, 'card').toDataURL('image/png');
+                } catch { }
+                window._lastStudioCard = d;
+
                 FX.burst(window.innerWidth * 0.72, window.innerHeight * 0.65, 65);
                 StatsTracker.trackCreated();
 
                 saveRecent({ to: d.to, design: d.design, seal: d.seal, url: shareHref });
                 renderRecents();
+            });
+
+            // Share Card Image + Warm Message (mobile file-share or desktop PNG + clipboard)
+            document.getElementById('shareImgBtn').addEventListener('click', () => {
+                const link = document.getElementById('urlBox').textContent;
+                shareCardWithImage(window._lastStudioCard || getCurrentData(), link, studioChain);
             });
 
             // 1-Click Public URL Shortener
@@ -5069,30 +5180,31 @@
                 const short = await shortenPublicUrl(urlBox.textContent, btn);
                 if (short) {
                     urlBox.textContent = short;
-                    const toName = recipientEl.value.trim() || 'Friend';
-                    const viralShareText = `💌 I made an animated card for you, ${toName}! Tap the wax seal to open: ${short}`;
-                    document.getElementById('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent(viralShareText)}`;
-                    document.getElementById('xShareBtn').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(viralShareText)}`;
+                    const d = window._lastStudioCard || getCurrentData();
+                    const friendlyText = buildFriendlyShareText(d, short, studioChain);
+                    document.getElementById('shareMsgPreview').textContent = friendlyText;
+                    document.getElementById('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent(friendlyText)}`;
+                    document.getElementById('xShareBtn').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(friendlyText)}`;
                     btn.textContent = '✓ Shortened';
-                    showToast('✂️ Short link ready!');
+                    showToast('✂️ Short link updated in your invite message!');
                 }
             });
 
-            // Track shares on WhatsApp / X / Story / Copy / Caption / Native
+            // Track shares on WhatsApp / X / Story / Copy / Caption
             document.getElementById('waShareBtn').addEventListener('click', () => StatsTracker.trackShared());
             document.getElementById('xShareBtn').addEventListener('click', () => StatsTracker.trackShared());
             document.getElementById('storyPngBtn').addEventListener('click', () => StatsTracker.trackShared());
 
-            // Copy & Native Share
+            // Copy Warm Message + Link (never just a bare suspicious URL!)
             document.getElementById('copyBtn').addEventListener('click', async () => {
-                const link = document.getElementById('urlBox').textContent;
+                const friendly = document.getElementById('shareMsgPreview').textContent;
                 StatsTracker.trackShared();
                 try {
-                    await navigator.clipboard.writeText(link);
-                    showToast('📋 Link copied! Ready to send.');
+                    await navigator.clipboard.writeText(friendly);
+                    showToast('📋 Warm message + link copied! Ready to paste.');
                     FX.burst(window.innerWidth * 0.72, window.innerHeight * 0.7, 30);
                 } catch {
-                    showToast('Select and copy the link above');
+                    showToast('Select and copy the message above');
                 }
             });
             document.getElementById('copyCaptionBtn').addEventListener('click', async () => {
@@ -5103,16 +5215,7 @@
                     await navigator.clipboard.writeText(cap);
                     showToast('✨ Viral Story caption copied!');
                 } catch {
-                    showToast('Copy the link above');
-                }
-            });
-            document.getElementById('nativeShareBtn').addEventListener('click', async () => {
-                const link = document.getElementById('urlBox').textContent;
-                StatsTracker.trackShared();
-                if (navigator.share) {
-                    try { await navigator.share({ title: 'A Wishful card for you 💌', text: 'Tap to unseal your animated greeting!', url: link }); } catch { }
-                } else {
-                    document.getElementById('copyBtn').click();
+                    showToast('Copy the message above');
                 }
             });
 
