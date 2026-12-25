@@ -2983,13 +2983,112 @@
             max-width: 42vw;
         }
 
+        /* Prevent flex/grid children from ever causing horizontal overflow */
+        .layout > *,
+        .templates-col,
+        .panel,
+        .football-section,
+        .recent-wrap,
+        .quick-compose,
+        .opened-card-wrap {
+            min-width: 0;
+            max-width: 100%;
+        }
+
         @media(max-width:900px) {
             body.has-wizard {
-                padding-bottom: 84px;
+                padding-bottom: 86px;
+            }
+
+            header {
+                height: 60px;
+                padding: 0 14px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            main {
+                padding: 16px 12px 44px;
+            }
+
+            .hero {
+                margin-bottom: 14px;
+            }
+
+            .hero h1 {
+                font-size: clamp(28px, 8.2vw, 38px);
+                letter-spacing: -1px;
+                margin: 10px auto 8px;
+            }
+
+            .hero p {
+                font-size: 13.5px;
+                line-height: 1.5;
+            }
+
+            /* Horizontal swipeable bars on mobile — no tall pill walls! */
+            .trending-bar,
+            .filters,
+            .fb-pills {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                justify-content: flex-start;
+                scrollbar-width: none;
+                padding: 2px 2px 6px;
+                margin-left: -2px;
+                margin-right: -2px;
+                max-width: 100%;
+            }
+
+            .trending-bar::-webkit-scrollbar,
+            .filters::-webkit-scrollbar,
+            .fb-pills::-webkit-scrollbar,
+            .tone-pills::-webkit-scrollbar {
+                display: none;
+            }
+
+            .trending-label,
+            .trend-pill,
+            .filter-btn,
+            .fb-pill,
+            .tone-pill {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+                margin-bottom: 12px;
+            }
+
+            .surprise-btn {
+                width: 100%;
+                justify-content: center;
+                padding: 10px 14px;
+            }
+
+            .stats-bar {
+                margin-top: 12px;
+                padding: 7px 12px;
+                font-size: 11.5px;
+                gap: 7px;
             }
 
             .wizard-steps {
                 display: flex;
+                top: 60px;
+                padding: 8px 2px 10px;
+                margin: 0 0 12px;
+            }
+
+            .wiz-tab {
+                padding: 9px 6px;
+                font-size: 11.5px;
             }
 
             .wizard-bottom-bar {
@@ -2998,15 +3097,15 @@
 
             .layout {
                 grid-template-columns: 1fr;
-                gap: 18px;
+                gap: 16px;
             }
 
             .panel {
                 position: static;
                 max-height: none;
                 overflow: visible;
-                padding: 16px;
-                border-radius: 22px;
+                padding: 14px;
+                border-radius: 20px;
             }
 
             /* Step visibility on mobile */
@@ -3033,28 +3132,388 @@
             }
 
             .art {
-                height: 142px;
+                height: 132px;
+                padding: 12px;
+            }
+
+            .art .mini-emblem {
+                width: 34px;
+                height: 34px;
+                margin-bottom: 4px;
             }
 
             .art .greeting {
-                font-size: 19px;
+                font-size: 17px;
+            }
+
+            .template-label {
+                padding: 9px 10px;
+                font-size: 11.5px;
+            }
+
+            .template-label .cat {
+                display: none;
             }
 
             .live-card {
-                min-height: 256px;
-                padding: 40px 18px 20px;
+                min-height: 230px;
+                padding: 38px 16px 18px;
+                border-radius: 18px;
+            }
+
+            .live-card .card-emblem {
+                width: 54px;
+                height: 54px;
+            }
+
+            .live-card .live-headline {
+                font-size: 24px;
+            }
+
+            .live-card .live-msg {
+                font-size: 12.5px;
             }
 
             .field-row {
                 grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            /* 16px inputs prevent iOS Safari auto-zoom on focus */
+            input,
+            textarea,
+            select {
+                font-size: 16px;
+                padding: 11px 12px;
+            }
+
+            label {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .browse-msg-btn,
+            .spark-btn {
+                padding: 6px 11px;
+                font-size: 12px;
+            }
+
+            .chip {
+                padding: 7px 11px;
+                font-size: 12.5px;
+            }
+
+            .share-actions {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .share-btn {
+                min-width: 0;
+                padding: 10px 8px;
+                font-size: 12.5px;
+            }
+
+            .share-btn.img-share,
+            .share-btn.story {
+                grid-column: 1 / -1;
+            }
+
+            .share-preview-card {
+                flex-direction: column;
+            }
+
+            .share-preview-thumb {
+                width: 100%;
+                height: 130px;
+            }
+
+            .football-section {
+                padding: 16px 14px;
+                border-radius: 20px;
+                margin-top: 22px;
+            }
+
+            .fb-grid {
+                grid-template-columns: 1fr;
+                max-height: 360px;
+            }
+
+            /* FULL-SCREEN BOTTOM-SHEET MESSAGE CHOOSER ON PHONES */
+            #msgLibModal {
+                padding: 0;
+                align-items: flex-end;
+            }
+
+            .msg-modal-box {
+                width: 100%;
+                height: 92dvh;
+                max-height: 92dvh;
+                border-radius: 22px 22px 0 0;
+                padding: 16px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+            }
+
+            .msg-lib-head {
+                margin-bottom: 10px;
+                padding-right: 42px;
+            }
+
+            .msg-lib-head h2 {
+                font-size: 19px;
+                line-height: 1.2;
+            }
+
+            .msg-lib-head p {
+                display: none;
+            }
+
+            .msg-controls-row {
+                grid-template-columns: 1fr 122px;
+                gap: 7px;
+                margin-bottom: 10px;
+            }
+
+            .msg-controls-row input,
+            .msg-controls-row select {
+                padding: 9px 10px;
+                font-size: 14.5px;
+                border-radius: 10px;
+            }
+
+            /* Single horizontal swipeable row of tone pills so messages get 75% of screen! */
+            .tone-pills {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                gap: 6px;
+                margin-bottom: 10px;
+                padding-bottom: 4px;
+            }
+
+            .tone-pill {
+                padding: 7px 12px;
+                font-size: 12px;
+            }
+
+            .msg-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding-right: 0;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .msg-card {
+                padding: 13px;
+                border-radius: 14px;
+            }
+
+            .msg-text {
+                font-size: 13.5px;
+                line-height: 1.5;
+            }
+
+            /* Preview modal full-width on phone */
+            #previewModal {
+                padding: 10px;
+            }
+
+            .modal-box {
+                padding: 18px 12px;
+                border-radius: 22px;
+            }
+
+            .hero-card {
+                padding: 28px 16px;
+                border-radius: 22px;
+            }
+
+            .quick-compose {
+                padding: 16px 14px;
+                border-radius: 20px;
             }
 
             .pill-badge {
                 display: none;
             }
+        }
 
-            .hero {
-                margin-bottom: 18px;
+        /* ===== PREMIUM HOME UI POLISH ===== */
+        .hero-shell {
+            position: relative;
+            background: linear-gradient(135deg, rgba(255, 255, 255, .94) 0%, rgba(253, 248, 239, .9) 60%, rgba(246, 251, 248, .92) 100%);
+            border: 1px solid rgba(226, 217, 200, .85);
+            border-radius: 28px;
+            padding: clamp(22px, 3.2vw, 34px) clamp(18px, 3.5vw, 36px);
+            box-shadow: 0 20px 56px rgba(20, 36, 28, .07), inset 0 1px 0 rgba(255, 255, 255, .9);
+            margin-bottom: 26px;
+            overflow: hidden;
+        }
+
+        .hero-shell::before {
+            content: "";
+            position: absolute;
+            top: -80px;
+            right: -60px;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(216, 163, 72, .18), transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-top-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .hero-shell h1 {
+            margin: 6px auto 8px;
+            font-size: clamp(32px, 5vw, 54px);
+            line-height: 1.05;
+        }
+
+        .hero-shell p {
+            max-width: 560px;
+            font-size: clamp(14px, 1.5vw, 15.5px);
+        }
+
+        .hero-shell .stats-bar {
+            margin-top: 0;
+            padding: 6px 13px;
+            background: rgba(255, 255, 255, .92);
+            box-shadow: 0 4px 12px rgba(20, 36, 28, .05);
+        }
+
+        .hero-shell .trending-bar {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(210, 200, 182, .7);
+        }
+
+        .studio-sec-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .studio-sec-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .studio-sec-title h2 {
+            font-family: var(--serif);
+            font-size: 22px;
+            margin: 0;
+            letter-spacing: -.4px;
+        }
+
+        .count-chip {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent);
+            background: rgba(22, 91, 70, .09);
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .panel-head-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--ink);
+            letter-spacing: -.1px;
+        }
+
+        .panel-head-title .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #18a974;
+            box-shadow: 0 0 0 3px rgba(24, 169, 116, .18);
+        }
+
+        .preview-unbox-btn {
+            border: 1px solid #d5e4db;
+            background: #f3faf6;
+            color: var(--accent);
+            border-radius: 999px;
+            padding: 6px 12px;
+            font: 800 11.5px var(--sans);
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .preview-unbox-btn:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .live-card {
+            padding-top: 28px;
+        }
+
+        .panel-divider {
+            height: 1px;
+            background: var(--line);
+            margin: 14px 0 6px;
+        }
+
+        @media(max-width:900px) {
+            .hero-shell {
+                border-radius: 22px;
+                padding: 16px 14px;
+                margin-bottom: 14px;
+            }
+
+            .hero-shell h1 {
+                font-size: clamp(26px, 7.6vw, 34px);
+            }
+
+            .studio-sec-head {
+                margin-bottom: 8px;
+            }
+
+            .studio-sec-title h2 {
+                font-size: 17px;
+            }
+
+            .count-chip {
+                white-space: nowrap;
+                padding: 3px 8px;
+                font-size: 10.5px;
+            }
+
+            .studio-sec-head .surprise-btn {
+                width: auto;
+                white-space: nowrap;
+                flex-shrink: 0;
+                padding: 7px 11px;
+                font-size: 11px;
+            }
+
+            .header-fb-btn {
+                display: none;
             }
         }
     </style>
@@ -3068,13 +3527,13 @@
         <div class="ticker-track">
             <span>🔥 #WishfulChallenge — Pass the Joy</span>
             <span>🎄 10 Christmas + 10 New Year Animated Cards</span>
-            <span>📚 130 Messages (Funny, Religious, CEO &amp; More)</span>
+            <span>📚 210 Messages (Funny, Religious, CEO &amp; 80 Football Trolls)</span>
             <span>💌 Tap-to-Unseal Wax Envelope + Secret P.S.</span>
             <span>📸 Free 9:16 WhatsApp &amp; IG Story Export</span>
             <span>⚡ 100% Instant · Zero Sign-Up</span>
             <span>🔥 #WishfulChallenge — Pass the Joy</span>
             <span>🎄 10 Christmas + 10 New Year Animated Cards</span>
-            <span>📚 130 Messages (Funny, Religious, CEO &amp; More)</span>
+            <span>📚 210 Messages (Funny, Religious, CEO &amp; 80 Football Trolls)</span>
             <span>💌 Tap-to-Unseal Wax Envelope + Secret P.S.</span>
             <span>📸 Free 9:16 WhatsApp &amp; IG Story Export</span>
             <span>⚡ 100% Instant · Zero Sign-Up</span>
@@ -3084,33 +3543,35 @@
     <header>
         <a class="logo" id="logoLink" href="#">wishful<span class="dot">.</span></a>
         <div class="header-right">
-            <span class="pill-badge"><span class="pulse"></span>100% Instant · No Sign-Up</span>
+            <a class="ghost-btn header-fb-btn" href="#footballSection" style="text-decoration:none">⚽ Football Trolls</a>
+            <span class="pill-badge"><span class="pulse"></span>Zero Sign-Up</span>
             <button class="ghost-btn" id="headerMusicBtn" title="Toggle Music">♫ Music</button>
         </div>
     </header>
 
     <main id="appMain">
         <!-- Studio View (replaced if ?g= is present) -->
-        <section class="hero">
-            <div class="eyebrow">✨ Animated Greeting Studio</div>
+        <section class="hero hero-shell">
+            <div class="hero-top-row">
+                <div class="eyebrow">✨ Animated Greeting Studio</div>
+                <div class="stats-bar" id="liveStatsBar" title="Live Wishful global stats">
+                    <span class="stat-item">👀 <span class="stat-num" id="statVisits">—</span> Visits</span>
+                    <span class="stat-sep">·</span>
+                    <span class="stat-item">✨ <span class="stat-num" id="statCreated">—</span> Cards</span>
+                    <span class="stat-sep">·</span>
+                    <span class="stat-item">🚀 <span class="stat-num" id="statShared">—</span> Shared</span>
+                </div>
+            </div>
             <h1>Send a card that <span class="gradient-text">comes alive.</span></h1>
-            <p>Pick from 29 animated designs (10 Christmas, 10 New Year &amp; more), add a personal note &amp; built-in
-                music box melody, and share an instant wax-sealed envelope link.</p>
+            <p>29 animated designs, 210 curated messages, HD holiday music &amp; wax-sealed envelope unboxing — ready to share in 10 seconds.</p>
             <div class="trending-bar" id="trendingBar">
-                <span class="trending-label">🔥 Trending Now:</span>
+                <span class="trending-label">🔥 Quick Start:</span>
                 <button type="button" class="trend-pill" data-preset="football">⚽ Troll a Football Fan</button>
                 <button type="button" class="trend-pill" data-preset="roast">😂 Roast My Bestie</button>
                 <button type="button" class="trend-pill" data-preset="ceo">👔 Impress My CEO</button>
                 <button type="button" class="trend-pill" data-preset="blessing">🙏 Send a Blessing</button>
                 <button type="button" class="trend-pill" data-preset="crush">❤️ Melt My Crush</button>
                 <button type="button" class="trend-pill" data-preset="mainchar">🥂 2027 Main Character</button>
-            </div>
-            <div class="stats-bar" id="liveStatsBar" title="Live Wishful global stats">
-                <span class="stat-item">👀 <span class="stat-num" id="statVisits">—</span> Visits</span>
-                <span class="stat-sep">·</span>
-                <span class="stat-item">✨ <span class="stat-num" id="statCreated">—</span> Cards Made</span>
-                <span class="stat-sep">·</span>
-                <span class="stat-item">🚀 <span class="stat-num" id="statShared">—</span> Shared</span>
             </div>
         </section>
 
@@ -3122,6 +3583,13 @@
 
         <div class="layout" id="studioLayout" data-step="1">
             <section class="templates-col">
+                <div class="studio-sec-head">
+                    <div class="studio-sec-title">
+                        <h2>Choose a Card Style</h2>
+                        <span class="count-chip">29 designs</span>
+                    </div>
+                    <button class="surprise-btn" id="surpriseBtn">🎲 Surprise Me</button>
+                </div>
                 <div class="toolbar">
                     <div class="filters" id="filters">
                         <button class="filter-btn active" data-cat="all">✨ All (29)</button>
@@ -3131,7 +3599,6 @@
                         <button class="filter-btn" data-cat="love">💌 Love &amp; Thanks</button>
                         <button class="filter-btn" data-cat="celebrate">🏆 Celebrate</button>
                     </div>
-                    <button class="surprise-btn" id="surpriseBtn">🎲 Surprise Me</button>
                 </div>
                 <div class="templates" id="templates"></div>
 
@@ -3159,6 +3626,10 @@
             </section>
 
             <aside class="panel">
+                <div class="panel-head">
+                    <div class="panel-head-title"><span class="live-dot"></span>Live Card Preview</div>
+                    <button type="button" class="preview-unbox-btn" id="openPreviewBtn" title="Preview envelope unboxing">💌 Preview Unbox</button>
+                </div>
                 <div class="preview-stage">
                     <div class="live-card t-classic" id="liveCard">
                         <img class="card-photo-bg" id="livePhotoBg" alt="" referrerpolicy="no-referrer"
@@ -3195,8 +3666,6 @@
                                 class="twinkle t2">✧</span><span class="twinkle t3">✦</span><span
                                 class="twinkle t4">✧</span></div>
                         <div class="sheen"></div>
-                        <button class="preview-pill" id="openPreviewBtn" title="Preview envelope unboxing">💌 Preview
-                            Unbox</button>
                         <div class="card-postmark" id="livePostmark">✦ SPECIAL EDITION · DEC 2026 ✦</div>
                         <div class="card-emblem" id="liveEmblem"></div>
                         <div class="badge-to" id="liveTo">FOR SOMEONE SPECIAL</div>
@@ -5481,21 +5950,26 @@
                         if (!item) return;
                         messageEl.value = formatHolidayMsg(item.text, recipientEl.value);
                         updateLivePreview();
-                        msgLibModal.classList.remove('open');
+                        closeMsgModal();
                         showToast(`✨ Applied #${item.id} (${item.toneLabel})`);
                         FX.burst(window.innerWidth * 0.72, 240, 24);
                     });
                 });
             }
 
+            function closeMsgModal() {
+                msgLibModal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
             document.getElementById('openMsgLibBtn').addEventListener('click', () => {
                 renderTonePills();
                 renderMessageGrid();
                 msgLibModal.classList.add('open');
-                msgSearchInput.focus();
+                document.body.style.overflow = 'hidden';
+                if (!isMobileWizard()) msgSearchInput.focus();
             });
-            document.getElementById('closeMsgLibBtn').addEventListener('click', () => msgLibModal.classList.remove('open'));
-            msgLibModal.addEventListener('click', e => { if (e.target === msgLibModal) msgLibModal.classList.remove('open'); });
+            document.getElementById('closeMsgLibBtn').addEventListener('click', closeMsgModal);
+            msgLibModal.addEventListener('click', e => { if (e.target === msgLibModal) closeMsgModal(); });
             msgSearchInput.addEventListener('input', renderMessageGrid);
             msgSortSelect.addEventListener('change', renderMessageGrid);
 
