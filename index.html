@@ -60,7 +60,7 @@
             color: var(--ink);
             font-family: var(--sans);
             -webkit-font-smoothing: antialiased;
-            overflow-x: hidden
+            overflow-x: clip
         }
 
         /* Ambient animated backdrop */
@@ -741,7 +741,7 @@
             pointer-events: none;
         }
 
-        /* Right Studio Panel */
+        /* Right Studio Panel (pinned on desktop while templates scroll) */
         .panel {
             background: rgba(255, 255, 255, .94);
             backdrop-filter: blur(14px);
@@ -750,7 +750,11 @@
             padding: 22px;
             box-shadow: var(--shadow);
             position: sticky;
-            top: 88px;
+            top: 86px;
+            max-height: calc(100vh - 102px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-width: thin;
         }
 
         /* Live 3D Tilt Preview Card */
@@ -2758,40 +2762,172 @@
             padding: 34px 20px 30px;
         }
 
-        @media(max-width:1040px) {
+        /* Mobile 3-Step Wizard Controls (hidden on desktop) */
+        .wizard-steps {
+            display: none;
+            position: sticky;
+            top: 72px;
+            z-index: 25;
+            background: rgba(252, 250, 245, .94);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 10px 4px 12px;
+            margin: 0 -4px 14px;
+            border-bottom: 1px solid var(--line);
+            gap: 6px;
+        }
+
+        .wiz-tab {
+            flex: 1;
+            border: 1.5px solid var(--line);
+            background: #fff;
+            color: var(--muted);
+            border-radius: 999px;
+            padding: 9px 8px;
+            font: 800 12px var(--sans);
+            cursor: pointer;
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .wiz-tab.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            box-shadow: 0 6px 16px rgba(22, 91, 70, .24);
+        }
+
+        .wiz-tab.done {
+            border-color: #a9d5c0;
+            color: var(--accent);
+            background: #f2faf5;
+        }
+
+        .wizard-bottom-bar {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 40;
+            background: rgba(255, 255, 255, .96);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid var(--line);
+            padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+            box-shadow: 0 -10px 30px rgba(20, 36, 28, .1);
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .wiz-nav-back {
+            border: 1.5px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            border-radius: 12px;
+            padding: 11px 14px;
+            font: 700 13px var(--sans);
+            cursor: pointer;
+        }
+
+        .wiz-nav-next {
+            flex: 1;
+            border: 0;
+            background: linear-gradient(135deg, #165b46, #0f4031);
+            color: #fff;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font: 800 13.5px var(--sans);
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(22, 91, 70, .26);
+        }
+
+        .wiz-selected-meta {
+            font-size: 11.5px;
+            color: var(--muted);
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 42vw;
+        }
+
+        @media(max-width:900px) {
+            body.has-wizard {
+                padding-bottom: 84px;
+            }
+
+            .wizard-steps {
+                display: flex;
+            }
+
+            .wizard-bottom-bar {
+                display: flex;
+            }
+
             .layout {
-                grid-template-columns: 1fr
+                grid-template-columns: 1fr;
+                gap: 18px;
             }
 
             .panel {
-                position: static
+                position: static;
+                max-height: none;
+                overflow: visible;
+                padding: 16px;
+                border-radius: 22px;
             }
 
-            .templates {
-                grid-template-columns: repeat(3, 1fr)
+            /* Step visibility on mobile */
+            .layout[data-step="1"] .panel {
+                display: none;
             }
-        }
 
-        @media(max-width:680px) {
+            .layout[data-step="2"] .templates-col,
+            .layout[data-step="3"] .templates-col {
+                display: none;
+            }
+
+            .layout[data-step="2"] .wiz-share-only {
+                display: none;
+            }
+
+            .layout[data-step="3"] .wiz-form-only {
+                display: none;
+            }
+
             .templates {
                 grid-template-columns: repeat(2, 1fr);
-                gap: 10px
+                gap: 10px;
             }
 
             .art {
-                height: 140px
+                height: 142px;
             }
 
             .art .greeting {
-                font-size: 19px
+                font-size: 19px;
+            }
+
+            .live-card {
+                min-height: 256px;
+                padding: 40px 18px 20px;
             }
 
             .field-row {
-                grid-template-columns: 1fr
+                grid-template-columns: 1fr;
             }
 
             .pill-badge {
-                display: none
+                display: none;
+            }
+
+            .hero {
+                margin-bottom: 18px;
             }
         }
     </style>
@@ -2850,8 +2986,14 @@
             </div>
         </section>
 
-        <div class="layout">
-            <section>
+        <div class="wizard-steps" id="wizardSteps" role="tablist" aria-label="Card creation steps">
+            <button type="button" class="wiz-tab active" data-step="1">1. Design</button>
+            <button type="button" class="wiz-tab" data-step="2">2. Personalize</button>
+            <button type="button" class="wiz-tab" data-step="3">3. Share</button>
+        </div>
+
+        <div class="layout" id="studioLayout" data-step="1">
+            <section class="templates-col">
                 <div class="toolbar">
                     <div class="filters" id="filters">
                         <button class="filter-btn active" data-cat="all">✨ All (29)</button>
@@ -2928,16 +3070,17 @@
                     </div>
                 </div>
 
-                <div class="field-row">
-                    <div>
-                        <label for="recipient">To (Recipient)</label>
-                        <input id="recipient" maxlength="45" placeholder="e.g. Ama, Mom, Alex">
+                <div class="wiz-form-only">
+                    <div class="field-row">
+                        <div>
+                            <label for="recipient">To (Recipient)</label>
+                            <input id="recipient" maxlength="45" placeholder="e.g. Ama, Mom, Alex">
+                        </div>
+                        <div>
+                            <label for="sender">From (Your name)</label>
+                            <input id="sender" maxlength="45" placeholder="Your name">
+                        </div>
                     </div>
-                    <div>
-                        <label for="sender">From (Your name)</label>
-                        <input id="sender" maxlength="45" placeholder="Your name">
-                    </div>
-                </div>
 
                 <div class="field-row">
                     <div>
@@ -3020,7 +3163,9 @@
                         <option value="none">🔇 No Music</option>
                     </select>
                 </div>
+                </div>
 
+                <div class="wiz-share-only">
                 <div class="actions-stack">
                     <button type="button" class="primary" id="createBtn">✨ Create Shareable Link</button>
                     <button type="button" class="icon-btn" id="downloadPngBtn" title="Download Card as PNG">⬇
@@ -3037,8 +3182,7 @@
                     </div>
                     <div class="shareurl" id="urlBox" style="display:none"></div>
                     <div class="share-actions">
-                        <button type="button" class="share-btn img-share" id="shareImgBtn">🖼️ Share Card Image +
-                            Message</button>
+                        <button type="button" class="share-btn img-share" id="shareImgBtn">🖼️ Share Card Image + Message</button>
                         <button type="button" class="share-btn" id="copyBtn">📋 Copy Message + Link</button>
                         <button type="button" class="share-btn short-btn" id="shortenBtn">✂️ Shorten URL</button>
                         <a class="share-btn wa" id="waShareBtn" target="_blank" rel="noopener">💬 WhatsApp</a>
@@ -3050,7 +3194,14 @@
                         <button type="button" class="caption-copy-btn" id="copyCaptionBtn">✨ Copy Story Caption</button>
                     </div>
                 </div>
+                </div>
             </aside>
+        </div>
+
+        <div class="wizard-bottom-bar" id="wizardBottomBar">
+            <button type="button" class="wiz-nav-back" id="wizBackBtn" style="display:none">← Back</button>
+            <div class="wiz-selected-meta" id="wizMeta">🎄 Golden Noel</div>
+            <button type="button" class="wiz-nav-next" id="wizNextBtn">Next: Personalize →</button>
         </div>
     </main>
 
@@ -4771,8 +4922,67 @@
                 seal: '🎄',
                 song: 'xmasrap',
                 vibe: '',
-                sparkIdx: 0
+                sparkIdx: 0,
+                step: 1
             };
+
+            document.body.classList.add('has-wizard');
+            const studioLayout = document.getElementById('studioLayout');
+            const wizBackBtn = document.getElementById('wizBackBtn');
+            const wizNextBtn = document.getElementById('wizNextBtn');
+            const wizMeta = document.getElementById('wizMeta');
+
+            function isMobileWizard() {
+                return window.innerWidth <= 900;
+            }
+
+            function setWizardStep(step) {
+                state.step = step;
+                if (studioLayout) studioLayout.dataset.step = String(step);
+                document.querySelectorAll('#wizardSteps .wiz-tab').forEach(tab => {
+                    const s = Number(tab.dataset.step);
+                    tab.classList.toggle('active', s === step);
+                    tab.classList.toggle('done', s < step);
+                });
+                if (wizBackBtn) wizBackBtn.style.display = step > 1 ? 'inline-block' : 'none';
+                const tpl = getTemplate(state.design);
+                if (wizMeta) wizMeta.textContent = step === 1 ? `${tpl.seal || '✨'} ${tpl.name}` : `Step ${step} of 3`;
+                if (wizNextBtn) {
+                    if (step === 1) wizNextBtn.textContent = 'Next: Personalize →';
+                    else if (step === 2) wizNextBtn.textContent = 'Next: Create & Share ✨';
+                    else wizNextBtn.textContent = '🎨 Pick Another Design';
+                }
+                if (isMobileWizard()) {
+                    const ws = document.getElementById('wizardSteps');
+                    if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+
+            document.querySelectorAll('#wizardSteps .wiz-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const targetStep = Number(tab.dataset.step);
+                    if (targetStep === 3 && !document.getElementById('result').classList.contains('show') && recipientEl.value.trim()) {
+                        document.getElementById('createBtn').click();
+                    }
+                    setWizardStep(targetStep);
+                });
+            });
+            if (wizBackBtn) wizBackBtn.addEventListener('click', () => setWizardStep(Math.max(1, state.step - 1)));
+            if (wizNextBtn) wizNextBtn.addEventListener('click', () => {
+                if (state.step === 1) {
+                    setWizardStep(2);
+                } else if (state.step === 2) {
+                    if (!recipientEl.value.trim()) {
+                        recipientEl.focus();
+                        showToast('Please enter who you are wishing first!');
+                        return;
+                    }
+                    document.getElementById('createBtn').click();
+                    setWizardStep(3);
+                } else {
+                    setWizardStep(1);
+                }
+            });
 
             const templatesEl = document.getElementById('templates');
             const liveCard = document.getElementById('liveCard');
@@ -4825,6 +5035,7 @@
                 templatesEl.querySelectorAll('.template').forEach(el => {
                     el.classList.toggle('selected', el.dataset.id === tpl.id);
                 });
+                if (wizMeta && state.step === 1) wizMeta.textContent = `${tpl.seal || '✨'} ${tpl.name}`;
                 updateLivePreview();
             }
 
@@ -5078,6 +5289,7 @@
                     updateLivePreview();
                     FX.burst(window.innerWidth * 0.5, 220, 52);
                     showToast(`🔥 Loaded "${btn.textContent.trim()}" preset! Add a name & send.`);
+                    if (isMobileWizard()) setWizardStep(2);
                     recipientEl.focus();
                 });
             });
@@ -5165,6 +5377,7 @@
 
                 saveRecent({ to: d.to, design: d.design, seal: d.seal, url: shareHref });
                 renderRecents();
+                if (isMobileWizard() && state.step !== 3) setWizardStep(3);
             });
 
             // Share Card Image + Warm Message (mobile file-share or desktop PNG + clipboard)
