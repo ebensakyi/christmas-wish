@@ -1,0 +1,1133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251d">
+<title>Wishful — Send a Little Magic</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #173d30;
+  --deep: #10251d;
+  --gold: #d7b77a;
+  --cream: #faf8f2;
+  --ink: #20251f;
+  --muted: #888b83;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+button, input, textarea { font: inherit; }
+
+button { cursor: pointer; }
+
+.nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  background: rgba(250,248,242,.95);
+  border-bottom: 1px solid #e9e5db;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.logo span { color: #bd9658; }
+
+.nav-note {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.hero {
+  text-align: center;
+  padding: 75px 20px 45px;
+  background:
+    radial-gradient(circle at 50% 0%, #e7e8d9 0, transparent 65%);
+}
+
+.eyebrow {
+  color: #a17d43;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(40px, 7vw, 70px);
+  line-height: 1.08;
+  font-weight: 500;
+  color: var(--green);
+  margin: 18px 0;
+}
+
+.hero h1 em { color: #b18a50; }
+
+.hero p {
+  color: #777a71;
+  max-width: 490px;
+  line-height: 1.8;
+  margin: auto;
+  font-size: 15px;
+}
+
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 20px 24px 90px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 35px 0 24px;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  margin: 0;
+  color: var(--green);
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 7px 0 0;
+}
+
+.filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.filter button {
+  border: 1px solid #e4e0d6;
+  padding: 10px 17px;
+  border-radius: 30px;
+  background: transparent;
+  color: #686c63;
+  font-size: 12px;
+}
+
+.filter button.active {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+
+.templates {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.template-card {
+  border: 1px solid #eae6dc;
+  border-radius: 13px;
+  overflow: hidden;
+  background: white;
+  transition: .25s ease;
+}
+
+.template-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 35px rgba(30,40,30,.09);
+}
+
+.template-preview {
+  aspect-ratio: 1.08 / 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+}
+
+.mini-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.mini-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 29px;
+  line-height: 1.1;
+  font-weight: 500;
+  margin: 12px 0;
+}
+
+.mini-card p {
+  font-size: 10px;
+  letter-spacing: 1px;
+  line-height: 1.7;
+  max-width: 180px;
+}
+
+.mini-card .ornament {
+  font-size: 32px;
+  margin: 5px;
+}
+
+.mini-card .small-label {
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.mini-card .gold-line {
+  height: 1px;
+  width: 50px;
+  background: currentColor;
+  opacity: .5;
+  margin: 8px auto;
+}
+
+.template-info {
+  padding: 17px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.template-info h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.template-info p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.choose-btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+/* Template styles */
+
+.gold-card {
+  background: #153c30;
+  color: #e7cb91;
+  border: 1px solid #c9a96b;
+}
+.gold-card::before {
+  content: "✦  ·  ✧  ·  ✦";
+  position: absolute;
+  top: 17px;
+  font-size: 15px;
+  letter-spacing: 8px;
+}
+.gold-card::after {
+  content: "❧";
+  position: absolute;
+  bottom: -15px;
+  font-size: 95px;
+  opacity: .16;
+}
+
+.romance-card {
+  background: #641f32;
+  color: #f5e5cf;
+  border: 5px double #d8b889;
+}
+.romance-card::before {
+  content: "✧  ❦  ✧";
+  font-size: 32px;
+  position: absolute;
+  top: 18px;
+  color: #e5c18e;
+}
+
+.winter-card {
+  background: linear-gradient(155deg,#e8f0f1,#b7d1d8);
+  color: #274a59;
+}
+.winter-card::before {
+  content: "❄  ❅  ❄";
+  position: absolute;
+  top: 20px;
+  font-size: 28px;
+  letter-spacing: 12px;
+}
+.winter-card::after {
+  content: "❄";
+  position: absolute;
+  font-size: 180px;
+  opacity: .09;
+  right: -25px;
+  bottom: -50px;
+}
+
+.bright-card {
+  background: #fff1d9;
+  color: #9a3c2b;
+  border: 4px solid #d84d35;
+  outline: 2px solid #f4c85f;
+  outline-offset: -9px;
+}
+.bright-card::before {
+  content: "★  ✦  ★  ✦  ★";
+  position: absolute;
+  top: 20px;
+  font-size: 18px;
+  color: #c58b35;
+}
+
+.midnight-card {
+  background: radial-gradient(circle at center,#263b66,#101a35);
+  color: #f2d48b;
+  border: 1px solid #c7a75e;
+}
+.midnight-card::before {
+  content: "✦  ·  ✧  ·  ✦";
+  position: absolute;
+  top: 20px;
+  font-size: 24px;
+  letter-spacing: 8px;
+}
+.midnight-card::after {
+  content: "✧";
+  position: absolute;
+  font-size: 150px;
+  opacity: .09;
+  right: -10px;
+  bottom: -50px;
+}
+
+.new-card {
+  background: #f7f1e4;
+  color: #59644d;
+  border: 1px solid #c6b68f;
+}
+.new-card::before {
+  content: "❋";
+  position: absolute;
+  font-size: 130px;
+  opacity: .12;
+  top: -40px;
+  left: -30px;
+}
+.new-card::after {
+  content: "❋";
+  position: absolute;
+  font-size: 130px;
+  opacity: .12;
+  bottom: -55px;
+  right: -30px;
+}
+
+/* Editor */
+
+.editor {
+  display: none;
+  max-width: 1080px;
+  margin: 35px auto 80px;
+  padding: 25px;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  background: white;
+  border: 1px solid #e9e5db;
+  border-radius: 15px;
+}
+
+.editor.show { display: grid; }
+
+.editor h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green);
+  font-size: 29px;
+  margin: 0 0 10px;
+}
+
+.editor-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.field { margin-bottom: 18px; }
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.field input, .field textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e5e2d9;
+  border-radius: 8px;
+  background: #fcfbf8;
+  outline: none;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.field input:focus, .field textarea:focus {
+  border-color: #8caa98;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 95px;
+}
+
+.editor-preview {
+  min-height: 390px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 20px;
+  background: #f3f0e8;
+}
+
+.full-card {
+  width: 100%;
+  max-width: 360px;
+  min-height: 350px;
+  padding: 35px 25px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.full-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 39px;
+  line-height: 1.1;
+  font-weight: 500;
+  margin: 15px 0;
+  color: inherit;
+}
+
+.full-card .recipient {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 25px;
+  margin: 5px 0 15px;
+}
+
+.full-card .message {
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 270px;
+  white-space: pre-wrap;
+}
+
+.full-card .from {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+  text-transform: uppercase;
+}
+
+.full-card .decoration {
+  font-size: 37px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.primary-btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 19px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.secondary-btn {
+  background: #f2efe7;
+  color: var(--green);
+  border: 1px solid #e3ded2;
+  border-radius: 8px;
+  padding: 14px 19px;
+  font-size: 12px;
+}
+
+.share-result {
+  display: none;
+  margin-top: 20px;
+  background: #f1f6f1;
+  border: 1px solid #dce8dc;
+  padding: 15px;
+  border-radius: 9px;
+}
+
+.share-result.show { display: block; }
+
+.share-result p {
+  font-size: 12px;
+  color: #41634c;
+  margin: 0 0 10px;
+}
+
+.share-link {
+  display: flex;
+  gap: 8px;
+}
+
+.share-link input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid #d5e0d4;
+  background: white;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 11px;
+}
+
+.share-link button {
+  border: none;
+  background: var(--green);
+  color: white;
+  padding: 0 15px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+
+footer {
+  background: #10251d;
+  color: #d5d8d1;
+  text-align: center;
+  padding: 35px 20px;
+  font-size: 12px;
+}
+footer strong {
+  font-family: 'Playfair Display', serif;
+  color: #d7b77a;
+  font-size: 21px;
+}
+
+.music-button {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 20;
+  border: 1px solid #d6c59e;
+  background: #173d30;
+  color: #f3dfae;
+  border-radius: 40px;
+  padding: 12px 18px;
+  box-shadow: 0 5px 20px #0002;
+  font-size: 12px;
+}
+
+.viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #10251d;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+}
+
+.viewer.show { display: flex; }
+
+.viewer-content {
+  width: 100%;
+  max-width: 560px;
+  text-align: center;
+  color: #f5e8cf;
+}
+
+.viewer-content .full-card {
+  max-width: 480px;
+  min-height: 500px;
+  margin: 25px auto;
+}
+
+.viewer-close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  border: 1px solid #ffffff55;
+  background: transparent;
+  color: white;
+  border-radius: 30px;
+  padding: 9px 15px;
+}
+
+.viewer-content > p {
+  font-size: 12px;
+  color: #c8cdbf;
+}
+
+.snow {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  top: -20px;
+  color: white;
+  animation: snowfall linear forwards;
+  opacity: .7;
+}
+
+@keyframes snowfall {
+  to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+@media(max-width:850px) {
+  .templates { grid-template-columns: repeat(2,1fr); }
+  .editor { grid-template-columns: 1fr; }
+}
+
+@media(max-width:520px) {
+  .nav { padding: 0 20px; }
+  .nav-note { display: none; }
+  .hero { padding: 55px 20px 35px; }
+  .templates { grid-template-columns: 1fr; }
+  .template-preview { aspect-ratio: 1.15 / 1; }
+  .section-heading { align-items: start; flex-direction: column; }
+  .container { padding-left: 18px; padding-right: 18px; }
+  .editor { padding: 18px; margin: 20px 12px 60px; }
+  .editor-preview { min-height: 340px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <div class="logo">wishful<span>.</span></div>
+  <div class="nav-note">A little magic, delivered personally.</div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">The season of giving</div>
+  <h1>Send a little <em>magic.</em></h1>
+  <p>
+    Make someone's Christmas or New Year extra special.
+    Choose a beautiful card, add your personal message
+    and share a little happiness.
+  </p>
+</header>
+
+<main class="container" id="mainContent">
+
+  <div class="section-heading">
+    <div>
+      <h2>Choose your greeting</h2>
+      <p>Beautifully designed cards for people who matter.</p>
+    </div>
+  </div>
+
+  <div class="filter">
+    <button class="active" onclick="filterCards('all',this)">All greetings</button>
+    <button onclick="filterCards('christmas',this)">Christmas</button>
+    <button onclick="filterCards('newyear',this)">New Year</button>
+  </div>
+
+  <div class="templates">
+
+    <div class="template-card" data-category="christmas">
+      <div class="template-preview">
+        <div class="mini-card gold-card">
+          <div class="small-label">The season of joy</div>
+          <div class="ornament">✧</div>
+          <h3>Merry<br>Christmas</h3>
+          <div class="gold-line"></div>
+          <p>May your days be merry and bright.</p>
+          <div class="ornament">❧</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <div><h3>Golden Christmas</h3><p>Elegant · Classic</p></div>
+        <button class="choose-btn" onclick="selectTemplate(0)">Choose</button>
+      </div>
+    </div>
+
+    <div class="template-card" data-category="christmas">
+      <div class="template-preview">
+        <div class="mini-card romance-card">
+          <div class="small-label">With love, this Christmas</div>
+          <div class="ornament">❦</div>
+          <h3>Season's<br>Greetings</h3>
+          <div class="gold-line"></div>
+          <p>Love, warmth and beautiful memories.</p>
+          <div class="ornament">✧</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <div><h3>Christmas Romance</h3><p>Warm · Sophisticated</p></div>
+        <button class="choose-btn" onclick="selectTemplate(1)">Choose</button>
+      </div>
+    </div>
+
+    <div class="template-card" data-category="christmas">
+      <div class="template-preview">
+        <div class="mini-card winter-card">
+          <div class="small-label">A wonderful winter</div>
+          <div class="ornament">❄</div>
+          <h3>Let it<br>Snow!</h3>
+          <div class="gold-line"></div>
+          <p>Wishing you a magical Christmas.</p>
+          <div class="ornament">❅</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <div><h3>Winter Wonderland</h3><p>Dreamy · Peaceful</p></div>
+        <button class="choose-btn" onclick="selectTemplate(2)">Choose</button>
+      </div>
+    </div>
+
+    <div class="template-card" data-category="christmas">
+      <div class="template-preview">
+        <div class="mini-card bright-card">
+          <div class="small-label">It's the most wonderful time</div>
+          <div class="ornament">★ ✦ ★</div>
+          <h3>Merry &<br>Bright!</h3>
+          <div class="gold-line"></div>
+          <p>Joy, laughter and festive cheer!</p>
+          <div class="ornament">🎄</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <div><h3>Merry & Bright</h3><p>Playful · Cheerful</p></div>
+        <button class="choose-btn" onclick="selectTemplate(3)">Choose</button>
+      </div>
+    </div>
+
+    <div class="template-card" data-category="newyear">
+      <div class="template-preview">
+        <div class="mini-card midnight-card">
+          <div class="small-label">A new chapter awaits</div>
+          <div class="ornament">✦</div>
+          <h3>Happy<br>New Year</h3>
+          <div class="gold-line"></div>
+          <p>New dreams. New beginnings. Endless possibilities.</p>
+          <div class="ornament">✧</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <div><h3>Midnight Celebration</h3><p>Festive · Glamorous</p></div>
+        <button class="choose-btn" onclick="selectTemplate(4)">Choose</button>
+      </div>
+    </div>
+
+    <div class="template-card" data-category="newyear">
+      <div class="template-preview">
+        <div class="mini-card new-card">
+          <div class="small-label">Here's to new beginnings</div>
+          <div class="ornament">❋</div>
+          <h3>A Beautiful<br>New Year</h3>
+          <div class="gold-line"></div>
+          <p>May this year bring peace, purpose and prosperity.</p>
+          <div class="ornament">❋</div>
+        </div>
+      </div>
+      <div class="template-info">
+        <div><h3>New Beginnings</h3><p>Minimal · Refined</p></div>
+        <button class="choose-btn" onclick="selectTemplate(5)">Choose</button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<section class="editor" id="editor">
+  <div>
+    <h2>Make it personal.</h2>
+    <p class="editor-description">
+      A thoughtful message can make someone's day.
+      Add the details below and create your special greeting link.
+    </p>
+
+    <div class="field">
+      <label for="recipient">Who are you sending this to?</label>
+      <input id="recipient" placeholder="e.g. Elizabeth" maxlength="50">
+    </div>
+
+    <div class="field">
+      <label for="sender">Your name</label>
+      <input id="sender" placeholder="e.g. Kofi" maxlength="50">
+    </div>
+
+    <div class="field">
+      <label for="message">Your personal message</label>
+      <textarea id="message" maxlength="500" placeholder="May your home be filled with love, laughter and beautiful memories this Christmas..."></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="primary-btn" onclick="createLink()">Create my greeting ↗</button>
+      <button class="secondary-btn" onclick="backToTemplates()">Change template</button>
+    </div>
+
+    <div class="share-result" id="shareResult">
+      <p>✓ Your greeting is ready to share!</p>
+      <div class="share-link">
+        <input id="generatedLink" readonly>
+        <button onclick="copyLink()">Copy</button>
+      </div>
+      <div class="actions">
+        <button class="secondary-btn" onclick="shareWhatsApp()">Share on WhatsApp</button>
+        <button class="secondary-btn" onclick="previewGreeting()">Preview greeting</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="editor-preview">
+    <div class="full-card gold-card" id="livePreview">
+      <div class="decoration">✧</div>
+      <div class="small-label">The season of joy</div>
+      <h2>Merry<br>Christmas</h2>
+      <div class="gold-line"></div>
+      <p class="recipient" id="previewRecipient">Someone Special</p>
+      <p class="message" id="previewMessage">May your days be filled with joy, love and beautiful memories.</p>
+      <div class="from" id="previewSender">With love</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <strong>wishful.</strong>
+  <p>Made with love. Shared with joy.</p>
+  <p>Make someone's season a little brighter.</p>
+</footer>
+
+<button class="music-button" id="musicButton" onclick="toggleMusic()">♫ Play music</button>
+
+<div class="viewer" id="viewer">
+  <button class="viewer-close" onclick="closeViewer()">Close ✕</button>
+  <div class="viewer-content">
+    <div class="eyebrow">A little something for you</div>
+    <div id="viewerCard"></div>
+    <p>Someone thought of you. ❤️</p>
+    <button class="secondary-btn" onclick="toggleMusic()">♫ Play / Pause music</button>
+  </div>
+</div>
+
+<script>
+const templates = [
+  {cls:'gold-card', title:'Merry<br>Christmas', label:'The season of joy', decor:'✧'},
+  {cls:'romance-card', title:"Season's<br>Greetings", label:'With love, this Christmas', decor:'❦'},
+  {cls:'winter-card', title:'Let it<br>Snow!', label:'A wonderful winter', decor:'❄'},
+  {cls:'bright-card', title:'Merry &<br>Bright!', label:'The most wonderful time', decor:'★ ✦ ★'},
+  {cls:'midnight-card', title:'Happy<br>New Year', label:'A new chapter awaits', decor:'✦'},
+  {cls:'new-card', title:'A Beautiful<br>New Year', label:"Here's to new beginnings", decor:'❋'}
+];
+
+let selected = 0;
+let audioContext = null;
+let musicTimer = null;
+let musicPlaying = false;
+let noteIndex = 0;
+
+// Original synthesized festive melody
+const melody = [
+  [523,300],[659,300],[784,450],[659,300],
+  [587,300],[698,300],[880,450],[698,300],
+  [659,300],[784,300],[988,450],[784,300],
+  [523,300],[659,300],[784,600],[0,250]
+];
+
+function filterCards(category, button) {
+  document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('active'));
+  button.classList.add('active');
+
+  document.querySelectorAll('.template-card').forEach(card=>{
+    card.style.display = category==='all' || card.dataset.category===category ? '' : 'none';
+  });
+}
+
+function selectTemplate(index) {
+  selected = index;
+  document.getElementById('editor').classList.add('show');
+  document.getElementById('editor').scrollIntoView({behavior:'smooth',block:'start'});
+  updatePreview();
+}
+
+function backToTemplates() {
+  document.getElementById('editor').classList.remove('show');
+  document.getElementById('shareResult').classList.remove('show');
+  document.getElementById('mainContent').scrollIntoView({behavior:'smooth'});
+}
+
+function updatePreview() {
+  const t = templates[selected];
+  const card = document.getElementById('livePreview');
+  card.className = 'full-card '+t.cls;
+
+  card.innerHTML = `
+    <div class="decoration">${t.decor}</div>
+    <div class="small-label">${t.label}</div>
+    <h2>${t.title}</h2>
+    <div class="gold-line"></div>
+    <p class="recipient" id="previewRecipient">${escapeHTML(document.getElementById('recipient').value || 'Someone Special')}</p>
+    <p class="message" id="previewMessage">${escapeHTML(document.getElementById('message').value || 'May your days be filled with joy, love and beautiful memories.')}</p>
+    <div class="from" id="previewSender">${document.getElementById('sender').value ? 'With love, '+escapeHTML(document.getElementById('sender').value) : 'With love'}</div>
+  `;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  })[c]);
+}
+
+['recipient','sender','message'].forEach(id=>{
+  document.getElementById(id).addEventListener('input',updatePreview);
+});
+
+function createLink() {
+  const recipient = document.getElementById('recipient').value.trim();
+  const sender = document.getElementById('sender').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if(!recipient) {
+    alert('Please enter the recipient’s name.');
+    document.getElementById('recipient').focus();
+    return;
+  }
+
+  const data = {
+    template:selected,
+    recipient,
+    sender,
+    message
+  };
+
+  // The deployed website URL becomes the base of the shareable link.
+  if(location.protocol !== 'https:' && location.protocol !== 'http:') {
+    alert('First deploy this website online. Then you can generate links that others can open.');
+    return;
+  }
+
+  const link = new URL(location.href);
+  link.search = '';
+  link.hash = '';
+  link.searchParams.set('g', btoa(unescape(encodeURIComponent(JSON.stringify(data)))));
+
+  document.getElementById('generatedLink').value = link.toString();
+  document.getElementById('shareResult').classList.add('show');
+}
+
+async function copyLink() {
+  const input = document.getElementById('generatedLink');
+  try {
+    await navigator.clipboard.writeText(input.value);
+    document.querySelector('.share-link button').textContent = 'Copied!';
+    setTimeout(()=>document.querySelector('.share-link button').textContent='Copy',2000);
+  } catch {
+    input.select();
+    document.execCommand('copy');
+    alert('Link copied!');
+  }
+}
+
+function shareWhatsApp() {
+  const link = document.getElementById('generatedLink').value;
+  const text = 'I made a special greeting just for you! Open it here: '+link;
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+}
+
+function previewGreeting() {
+  const link = document.getElementById('generatedLink').value;
+  window.open(link,'_blank');
+}
+
+function renderGreeting(data) {
+  const t = templates[data.template] || templates[0];
+  const card = document.createElement('div');
+  card.className = 'full-card '+t.cls;
+
+  const decor = document.createElement('div');
+  decor.className = 'decoration';
+  decor.textContent = t.decor;
+
+  const label = document.createElement('div');
+  label.className = 'small-label';
+  label.textContent = t.label;
+
+  const heading = document.createElement('h2');
+  heading.innerHTML = t.title;
+
+  const line = document.createElement('div');
+  line.className = 'gold-line';
+
+  const recipient = document.createElement('p');
+  recipient.className = 'recipient';
+  recipient.textContent = data.recipient || 'Someone Special';
+
+  const message = document.createElement('p');
+  message.className = 'message';
+  message.textContent = data.message || 'Wishing you love, joy and happiness.';
+
+  const sender = document.createElement('div');
+  sender.className = 'from';
+  sender.textContent = data.sender ? 'With love, '+data.sender : 'With love';
+
+  card.append(decor,label,heading,line,recipient,message,sender);
+  return card;
+}
+
+function showSharedGreeting(data) {
+  document.getElementById('mainContent').style.display='none';
+  document.querySelector('.hero').style.display='none';
+  document.getElementById('editor').style.display='none';
+  document.querySelector('footer').style.display='none';
+
+  const viewer = document.getElementById('viewer');
+  const viewerCard = document.getElementById('viewerCard');
+
+  viewerCard.innerHTML='';
+  viewerCard.appendChild(renderGreeting(data));
+  viewer.classList.add('show');
+
+  document.title = 'A greeting for '+(data.recipient || 'you')+' — Wishful';
+  document.getElementById('musicButton').style.display='none';
+  startSnow();
+}
+
+function closeViewer() {
+  document.getElementById('viewer').classList.remove('show');
+}
+
+function startSnow() {
+  setInterval(()=>{
+    const snow = document.createElement('div');
+    snow.className='snow';
+    snow.textContent=['❄','✧','·'][Math.floor(Math.random()*3)];
+    snow.style.left=Math.random()*100+'vw';
+    snow.style.fontSize=(10+Math.random()*15)+'px';
+    snow.style.animationDuration=(5+Math.random()*6)+'s';
+    document.body.appendChild(snow);
+    setTimeout(()=>snow.remove(),12000);
+  },350);
+}
+
+// Music: original melody synthesized with the Web Audio API.
+function playNote() {
+  if(!musicPlaying || !audioContext) return;
+
+  const [frequency,duration] = melody[noteIndex % melody.length];
+  noteIndex++;
+
+  if(frequency>0) {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type='sine';
+    oscillator.frequency.value=frequency;
+
+    gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.045,audioContext.currentTime+0.04);
+    gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+duration/1000);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+duration/1000);
+  }
+
+  musicTimer=setTimeout(playNote,duration);
+}
+
+async function toggleMusic() {
+  if(!audioContext) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if(!AudioContextClass) {
+      alert('Audio playback is not supported by this browser.');
+      return;
+    }
+    audioContext = new AudioContextClass();
+  }
+
+  if(audioContext.state==='suspended') await audioContext.resume();
+
+  musicPlaying=!musicPlaying;
+
+  if(musicPlaying) {
+    document.getElementById('musicButton').textContent='♫ Music playing';
+    playNote();
+  } else {
+    clearTimeout(musicTimer);
+    document.getElementById('musicButton').textContent='♫ Play music';
+  }
+}
+
+// Read greeting data from the URL.
+(function init() {
+  const encoded = new URLSearchParams(location.search).get('g');
+
+  if(encoded) {
+    try {
+      const data = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+      if(!Number.isInteger(data.template) || data.template<0 || data.template>=templates.length) {
+        throw new Error('Invalid template');
+      }
+      showSharedGreeting(data);
+    } catch(error) {
+      console.error(error);
+      alert('This greeting link appears to be invalid.');
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
