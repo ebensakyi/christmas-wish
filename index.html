@@ -2762,6 +2762,133 @@
             padding: 34px 20px 30px;
         }
 
+        /* Dedicated Football Banter & Club Trolls Section */
+        .football-section {
+            margin-top: 34px;
+            background: linear-gradient(145deg, #0d2b1f, #143f2d 55%, #0e241b);
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 26px;
+            padding: 24px 22px;
+            color: #f4fbf7;
+            box-shadow: 0 22px 54px rgba(10, 32, 22, .22);
+        }
+
+        .fb-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .fb-head h2 {
+            font-family: var(--serif);
+            font-size: clamp(22px, 3vw, 28px);
+            margin: 0;
+            color: #fff;
+        }
+
+        .fb-head p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            color: rgba(235, 250, 242, .78);
+        }
+
+        .fb-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .fb-pill {
+            border: 1px solid rgba(255, 255, 255, .2);
+            background: rgba(255, 255, 255, .08);
+            color: #e9f7f0;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font: 700 11.5px var(--sans);
+            cursor: pointer;
+            transition: .18s;
+        }
+
+        .fb-pill:hover {
+            background: rgba(255, 255, 255, .18);
+        }
+
+        .fb-pill.active {
+            background: #ffd166;
+            color: #16241d;
+            border-color: #ffd166;
+        }
+
+        .fb-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            max-height: 430px;
+            overflow-y: auto;
+            padding-right: 4px;
+            scrollbar-width: thin;
+        }
+
+        .fb-card {
+            background: rgba(255, 255, 255, .08);
+            border: 1px solid rgba(255, 255, 255, .14);
+            border-radius: 15px;
+            padding: 13px;
+            text-align: left;
+            color: #f6fcf9;
+            cursor: pointer;
+            transition: .2s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .fb-card:hover {
+            background: rgba(255, 255, 255, .16);
+            border-color: #ffd166;
+            transform: translateY(-2px);
+        }
+
+        .fb-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #ffd166;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        .fb-card-text {
+            font-size: 12.8px;
+            line-height: 1.5;
+            margin: 0;
+            color: rgba(255, 255, 255, .94);
+        }
+
+        .fb-use {
+            align-self: flex-end;
+            font-size: 10.5px;
+            font-weight: 800;
+            color: #ffd166;
+            background: rgba(255, 209, 102, .14);
+            padding: 4px 9px;
+            border-radius: 999px;
+        }
+
+        @media(max-width:680px) {
+            .fb-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* Mobile 3-Step Wizard Controls (hidden on desktop) */
         .wizard-steps {
             display: none;
@@ -2971,6 +3098,7 @@
                 music box melody, and share an instant wax-sealed envelope link.</p>
             <div class="trending-bar" id="trendingBar">
                 <span class="trending-label">🔥 Trending Now:</span>
+                <button type="button" class="trend-pill" data-preset="football">⚽ Troll a Football Fan</button>
                 <button type="button" class="trend-pill" data-preset="roast">😂 Roast My Bestie</button>
                 <button type="button" class="trend-pill" data-preset="ceo">👔 Impress My CEO</button>
                 <button type="button" class="trend-pill" data-preset="blessing">🙏 Send a Blessing</button>
@@ -3006,6 +3134,19 @@
                     <button class="surprise-btn" id="surpriseBtn">🎲 Surprise Me</button>
                 </div>
                 <div class="templates" id="templates"></div>
+
+                <!-- Dedicated Football Banter & Club Trolls Section -->
+                <section class="football-section" id="footballSection">
+                    <div class="fb-head">
+                        <div>
+                            <h2>⚽ Football Banter &amp; Club Trolls (80)</h2>
+                            <p>Pick a club to roast your Arsenal, United, Chelsea, Liverpool, City, Spurs, Madrid, Barca, or Bayern friend — tap any card to load it!</p>
+                        </div>
+                        <button type="button" class="surprise-btn" id="fbRandomBtn">🎲 Random Troll</button>
+                    </div>
+                    <div class="fb-pills" id="fbPills"></div>
+                    <div class="fb-grid" id="fbGrid"></div>
+                </section>
 
                 <div class="recent-wrap" id="recentWrap">
                     <div class="recent-head">
@@ -3098,7 +3239,7 @@
                 <label for="message">
                     <span>Personal Message</span>
                     <span class="label-actions">
-                        <button type="button" class="browse-msg-btn" id="openMsgLibBtn">📚 130 Messages</button>
+                        <button type="button" class="browse-msg-btn" id="openMsgLibBtn">📚 210 Messages</button>
                         <button type="button" class="spark-btn" id="sparkMsgBtn">✨ Spark</button>
                     </span>
                 </label>
@@ -3218,15 +3359,15 @@
         <div class="msg-modal-box">
             <button class="modal-close" id="closeMsgLibBtn" aria-label="Close">✕</button>
             <div class="msg-lib-head">
-                <h2>130 Christmas &amp; New Year Messages</h2>
-                <p>Filter or sort by tone — includes Funny, Religious, and Messages to CEO &amp; Leaders. Click any
+                <h2>210 Christmas, New Year &amp; Football Messages</h2>
+                <p>Filter or sort by tone — includes Funny, Religious, CEO &amp; 80 Football Club Trolls. Click any
                     message to apply.</p>
             </div>
             <div class="msg-controls-row">
                 <input id="msgSearchInput"
-                    placeholder="🔍 Search messages (e.g. CEO, Santa, prayer, family, blessings)...">
+                    placeholder="🔍 Search messages (e.g. Arsenal, Madrid, Barca, CEO, Santa, prayer)...">
                 <select id="msgSortSelect" aria-label="Sort messages">
-                    <option value="tone">Sort: By Tone (1–130)</option>
+                    <option value="tone">Sort: By Tone (1–210)</option>
                     <option value="toneAZ">Sort: Tone A → Z</option>
                     <option value="short">Sort: Shortest First</option>
                     <option value="long">Sort: Longest First</option>
@@ -3407,7 +3548,8 @@
         ];
 
         const MESSAGE_TONES = [
-            { id: 'all', label: '✨ All (130)' },
+            { id: 'all', label: '✨ All (210)' },
+            { id: 'football', label: '⚽ Football Trolls (80)' },
             { id: 'official', label: '💼 Official & Professional' },
             { id: 'ceo', label: '👔 To CEO & Leaders' },
             { id: 'casual', label: '😄 Casual & Friendly' },
@@ -3419,6 +3561,21 @@
             { id: 'inspirational', label: '🚀 Inspirational & Motivational' },
             { id: 'short', label: '✨ Short, Sweet & Modern' },
             { id: 'newyear', label: '🥂 New Year Special' }
+        ];
+
+        const FOOTBALL_CLUBS = [
+            { id: 'all', label: '⚽ All Football (80)' },
+            { id: 'general', label: '🔥 General Banter (10)' },
+            { id: 'arsenal', label: '🔴 Arsenal (6)' },
+            { id: 'united', label: '🔴 Man United (6)' },
+            { id: 'chelsea', label: '🔵 Chelsea (6)' },
+            { id: 'liverpool', label: '🔴 Liverpool (6)' },
+            { id: 'city', label: '🔵 Man City (6)' },
+            { id: 'spurs', label: '⚪ Tottenham (5)' },
+            { id: 'nyfootball', label: '🎆 New Year Banter (5)' },
+            { id: 'madrid', label: '⚪👑 Real Madrid (10)' },
+            { id: 'barca', label: '🔵🔴 Barcelona (10)' },
+            { id: 'bayern', label: '🔴⚪ Bayern Munich (10)' }
         ];
 
         const HOLIDAY_MESSAGES_100 = [
@@ -3576,7 +3733,110 @@
             { id: 127, tone: 'ceo', toneLabel: 'To CEO & Leaders', title: "Strategic Growth", text: "As we close out a strong year, thank you for steering the ship with courage and integrity, {name}. Wishing you a joyful Christmas and a breakthrough New Year." },
             { id: 128, tone: 'ceo', toneLabel: 'To CEO & Leaders', title: "Well-Deserved Rest", text: "Dear {name}, you've worked tirelessly to move the vision forward all year. May this Christmas bring you peaceful moments with loved ones and renewed energy for the year ahead." },
             { id: 129, tone: 'ceo', toneLabel: 'To CEO & Leaders', title: "Honoring Your Guidance", text: "Warmest Christmas wishes to an exceptional CEO, {name}. Your trust and support mean so much to the team. Here's to an even more triumphant New Year together!" },
-            { id: 130, tone: 'ceo', toneLabel: 'To CEO & Leaders', title: "New Year Executive Toast", text: "Happy Holidays, {name}! Grateful for your bold leadership and generosity of spirit. May the New Year reward your hard work with record growth, joy, and lasting fulfilment." }
+            { id: 130, tone: 'ceo', toneLabel: 'To CEO & Leaders', title: "New Year Executive Toast", text: "Happy Holidays, {name}! Grateful for your bold leadership and generosity of spirit. May the New Year reward your hard work with record growth, joy, and lasting fulfilment." },
+
+            // 14. Football Banter & Club Trolls (131–210)
+            // 1. General Football Banter
+            { id: 131, tone: 'football', club: 'general', toneLabel: 'General Football Banter', text: "Merry Christmas, {name}! May your Christmas be full of joy, unlike your team's trophy cabinet!" },
+            { id: 132, tone: 'football', club: 'general', toneLabel: 'General Football Banter', text: "May Santa bring you three points because your team clearly cannot earn them themselves. 😂" },
+            { id: 133, tone: 'football', club: 'general', toneLabel: 'General Football Banter', text: "Wishing you a Merry Christmas and a New Year with fewer excuses, more goals and hopefully a trophy!" },
+            { id: 134, tone: 'football', club: 'general', toneLabel: 'General Football Banter', text: "This Christmas, may all your wishes come true. Except the one about your team winning the league!" },
+            { id: 135, tone: 'football', club: 'general', toneLabel: 'General Football Banter', text: "May your Christmas be brighter than your team's performance this season. That's not a difficult competition though!" },
+            { id: 136, tone: 'football', club: 'general', toneLabel: 'General Football Banter', text: "Santa has checked your team's performance and decided you deserve coal. Even VAR couldn't overturn that decision!" },
+            { id: 137, tone: 'football', club: 'general', toneLabel: 'General Football Banter', text: "Merry Christmas! May your team finally discover that football is about scoring goals, not just passing sideways." },
+            { id: 138, tone: 'football', club: 'general', toneLabel: 'General Football Banter', text: "I wanted to buy you a trophy for Christmas, but your team has made them too expensive by never winning one!" },
+            { id: 139, tone: 'football', club: 'general', toneLabel: 'General Football Banter', text: "May your Christmas be full of clean sheets. Your defence clearly needs divine intervention!" },
+            { id: 140, tone: 'football', club: 'general', toneLabel: 'General Football Banter', text: "Enjoy the festive season! Your team may not give you trophies, but at least they give you something to complain about." },
+
+            // 2. Arsenal Trolls 🔴
+            { id: 141, tone: 'football', club: 'arsenal', toneLabel: 'Arsenal Trolls 🔴', text: "Merry Christmas, Arsenal fan! May Santa bring you a Premier League trophy. We know you've been waiting a while!" },
+            { id: 142, tone: 'football', club: 'arsenal', toneLabel: 'Arsenal Trolls 🔴', text: "Dear Arsenal fan, don't spend all your Christmas money. You might need it for another season of celebrating second place!" },
+            { id: 143, tone: 'football', club: 'arsenal', toneLabel: 'Arsenal Trolls 🔴', text: "May your Christmas be full of joy, because your title celebrations will probably have to wait another year!" },
+            { id: 144, tone: 'football', club: 'arsenal', toneLabel: 'Arsenal Trolls 🔴', text: "Santa says Arsenal are on the nice list. Unfortunately, the Premier League trophy is still on the naughty list!" },
+            { id: 145, tone: 'football', club: 'arsenal', toneLabel: 'Arsenal Trolls 🔴', text: "Merry Christmas! Remember, being top of the table in December is not the same as being champions in May!" },
+            { id: 146, tone: 'football', club: 'arsenal', toneLabel: 'Arsenal Trolls 🔴', text: "May your Christmas tree be decorated with silverware. Since your cabinet is still waiting, at least give it some decoration!" },
+
+            // 3. Manchester United Trolls 🔴
+            { id: 147, tone: 'football', club: 'united', toneLabel: 'Man United Trolls 🔴', text: "Merry Christmas, United fan! May Santa bring back the glory days. He might need a time machine!" },
+            { id: 148, tone: 'football', club: 'united', toneLabel: 'Man United Trolls 🔴', text: "Your Christmas wish list must be long: a new manager, a new defence, a new midfield and perhaps a new club!" },
+            { id: 149, tone: 'football', club: 'united', toneLabel: 'Man United Trolls 🔴', text: "May your Christmas be peaceful. You've suffered enough watching your team this year!" },
+            { id: 150, tone: 'football', club: 'united', toneLabel: 'Man United Trolls 🔴', text: "Santa has delivered a gift to Old Trafford: patience. You'll need plenty of it!" },
+            { id: 151, tone: 'football', club: 'united', toneLabel: 'Man United Trolls 🔴', text: "Merry Christmas! May your team finally remember how to play like Manchester United. The history books are getting lonely!" },
+            { id: 152, tone: 'football', club: 'united', toneLabel: 'Man United Trolls 🔴', text: "I asked Santa what United fans wanted. He said even magic has its limits!" },
+
+            // 4. Chelsea Trolls 🔵
+            { id: 153, tone: 'football', club: 'chelsea', toneLabel: 'Chelsea Trolls 🔵', text: "Merry Christmas, Chelsea fan! May Santa help you find all those players you've signed. Some are still missing!" },
+            { id: 154, tone: 'football', club: 'chelsea', toneLabel: 'Chelsea Trolls 🔵', text: "Your Christmas tree has more stability than Chelsea's starting eleven!" },
+            { id: 155, tone: 'football', club: 'chelsea', toneLabel: 'Chelsea Trolls 🔵', text: "May your New Year bring consistency. Because your team changes direction more often than a GPS with no signal!" },
+            { id: 156, tone: 'football', club: 'chelsea', toneLabel: 'Chelsea Trolls 🔵', text: "Santa wanted to buy Chelsea a striker, but he couldn't decide which of the many options to choose!" },
+            { id: 157, tone: 'football', club: 'chelsea', toneLabel: 'Chelsea Trolls 🔵', text: "Merry Christmas! May your club's transfer spending finally produce a gift called consistency!" },
+            { id: 158, tone: 'football', club: 'chelsea', toneLabel: 'Chelsea Trolls 🔵', text: "Chelsea fans, enjoy Christmas. At least your club knows how to spend money, even if the results don't always show it!" },
+
+            // 5. Liverpool Trolls 🔴
+            { id: 159, tone: 'football', club: 'liverpool', toneLabel: 'Liverpool Trolls 🔴', text: "Merry Christmas, Liverpool fan! May Santa bring you another unforgettable season and enough trophies to keep the celebrations going!" },
+            { id: 160, tone: 'football', club: 'liverpool', toneLabel: 'Liverpool Trolls 🔴', text: "May your Christmas be full of joy, because you'll never walk alone. Even when your defence forgets to show up!" },
+            { id: 161, tone: 'football', club: 'liverpool', toneLabel: 'Liverpool Trolls 🔴', text: "Dear Liverpool fan, Santa says you'll never walk alone. But your goalkeeper might occasionally feel that way!" },
+            { id: 162, tone: 'football', club: 'liverpool', toneLabel: 'Liverpool Trolls 🔴', text: "May the New Year bring you more trophies and fewer dramatic injury-time heart attacks!" },
+            { id: 163, tone: 'football', club: 'liverpool', toneLabel: 'Liverpool Trolls 🔴', text: "Merry Christmas! Keep singing You'll Never Walk Alone. Your neighbours have already memorised it!" },
+            { id: 164, tone: 'football', club: 'liverpool', toneLabel: 'Liverpool Trolls 🔴', text: "May your festive season be as loud as Anfield on a big European night!" },
+
+            // 6. Manchester City Trolls 🔵
+            { id: 165, tone: 'football', club: 'city', toneLabel: 'Man City Trolls 🔵', text: "Merry Christmas, City fan! May Santa bring you another trophy. Your cabinet seems to have developed an addiction!" },
+            { id: 166, tone: 'football', club: 'city', toneLabel: 'Man City Trolls 🔵', text: "Your Christmas wish is simple: more trophies, more goals and another season of pretending you were always a lifelong City fan!" },
+            { id: 167, tone: 'football', club: 'city', toneLabel: 'Man City Trolls 🔵', text: "May your Christmas be full of success. At this point, Santa probably has a season ticket at the Etihad!" },
+            { id: 168, tone: 'football', club: 'city', toneLabel: 'Man City Trolls 🔵', text: "Merry Christmas! May your team continue winning so much that even the trophy cabinet needs an extension!" },
+            { id: 169, tone: 'football', club: 'city', toneLabel: 'Man City Trolls 🔵', text: "Dear City fan, Santa says you have been very successful this year. He also says he hopes you remember what life was like before all these trophies!" },
+            { id: 170, tone: 'football', club: 'city', toneLabel: 'Man City Trolls 🔵', text: "May your New Year be full of goals, records and fewer debates about who supported City before the glory days!" },
+
+            // 7. Tottenham Trolls ⚪
+            { id: 171, tone: 'football', club: 'spurs', toneLabel: 'Tottenham Trolls ⚪', text: "Merry Christmas, Spurs fan! May this finally be the year your trophy cabinet gets something other than dust!" },
+            { id: 172, tone: 'football', club: 'spurs', toneLabel: 'Tottenham Trolls ⚪', text: "Santa checked Tottenham's trophy list and decided to deliver a calendar instead. Maybe next year!" },
+            { id: 173, tone: 'football', club: 'spurs', toneLabel: 'Tottenham Trolls ⚪', text: "May your Christmas be full of hope. Because that's the one thing Spurs fans never run out of!" },
+            { id: 174, tone: 'football', club: 'spurs', toneLabel: 'Tottenham Trolls ⚪', text: "Merry Christmas! Don't worry about trophies this year. At least your club keeps the entertainment industry alive!" },
+            { id: 175, tone: 'football', club: 'spurs', toneLabel: 'Tottenham Trolls ⚪', text: "Dear Spurs fan, your New Year resolution should be simple: stop saying next season!" },
+
+            // 8. New Year Football Banter
+            { id: 176, tone: 'football', club: 'nyfootball', toneLabel: 'New Year Football Banter', text: "Happy New Year, {name}! New year, new hopes, same old team disappointing you every weekend!" },
+            { id: 177, tone: 'football', club: 'nyfootball', toneLabel: 'New Year Football Banter', text: "May 2027 bring your team trophies, because 2026 clearly wasn't enough to convince them!" },
+            { id: 178, tone: 'football', club: 'nyfootball', toneLabel: 'New Year Football Banter', text: "New Year resolution: Stop defending your club's terrible performances. Your blood pressure deserves better!" },
+            { id: 179, tone: 'football', club: 'nyfootball', toneLabel: 'New Year Football Banter', text: "May your team win more matches, score more goals and give you fewer reasons to switch off the television!" },
+            { id: 180, tone: 'football', club: 'nyfootball', toneLabel: 'New Year Football Banter', text: "Happy New Year! May your club finally fulfil its promises. But just in case, keep your excuses ready!" },
+
+            // 9. Real Madrid Trolls ⚪👑
+            { id: 181, tone: 'football', club: 'madrid', toneLabel: 'Real Madrid Trolls ⚪👑', text: "Merry Christmas, Madrid fan! May Santa bring you another Champions League trophy. Apparently, collecting them is your favourite hobby!" },
+            { id: 182, tone: 'football', club: 'madrid', toneLabel: 'Real Madrid Trolls ⚪👑', text: "Dear Madrid fan, Santa says you have been very successful. Please leave some trophies for the rest of us!" },
+            { id: 183, tone: 'football', club: 'madrid', toneLabel: 'Real Madrid Trolls ⚪👑', text: "May your Christmas be as magical as those mysterious Champions League comebacks. Even Santa doesn't understand them!" },
+            { id: 184, tone: 'football', club: 'madrid', toneLabel: 'Real Madrid Trolls ⚪👑', text: "Merry Christmas! Your club doesn't need a Christmas tree. The Champions League trophies provide enough decoration!" },
+            { id: 185, tone: 'football', club: 'madrid', toneLabel: 'Real Madrid Trolls ⚪👑', text: "May your New Year bring more trophies, more Galácticos and more reasons to remind everyone about your European history!" },
+            { id: 186, tone: 'football', club: 'madrid', toneLabel: 'Real Madrid Trolls ⚪👑', text: "Madrid fans don't ask Santa for presents. They simply ask him to organise another Champions League final!" },
+            { id: 187, tone: 'football', club: 'madrid', toneLabel: 'Real Madrid Trolls ⚪👑', text: "Merry Christmas! Even Santa knows that when Madrid hear the Champions League anthem, something suspiciously magical happens!" },
+            { id: 188, tone: 'football', club: 'madrid', toneLabel: 'Real Madrid Trolls ⚪👑', text: "May your Christmas be peaceful. But please, stop reminding everyone how many European trophies you have!" },
+            { id: 189, tone: 'football', club: 'madrid', toneLabel: 'Real Madrid Trolls ⚪👑', text: "Your Christmas wish list: another Champions League, another superstar and another referee to blame when things don't go your way! 😂" },
+            { id: 190, tone: 'football', club: 'madrid', toneLabel: 'Real Madrid Trolls ⚪👑', text: "Happy New Year, Madridista! May your club continue winning trophies while the rest of football continues looking for explanations!" },
+
+            // 10. Barcelona Trolls 🔵🔴
+            { id: 191, tone: 'football', club: 'barca', toneLabel: 'Barcelona Trolls 🔵🔴', text: "Merry Christmas, Barcelona fan! May Santa bring you financial stability. Your transfer budget needs a miracle!" },
+            { id: 192, tone: 'football', club: 'barca', toneLabel: 'Barcelona Trolls 🔵🔴', text: "Dear Barca fan, Santa wanted to bring you a new stadium roof, but he heard the financial situation was complicated!" },
+            { id: 193, tone: 'football', club: 'barca', toneLabel: 'Barcelona Trolls 🔵🔴', text: "May your Christmas be full of joy, because your club's accountants need all the happiness they can get!" },
+            { id: 194, tone: 'football', club: 'barca', toneLabel: 'Barcelona Trolls 🔵🔴', text: "Merry Christmas! May your New Year bring financial freedom, fewer economic levers and more actual money!" },
+            { id: 195, tone: 'football', club: 'barca', toneLabel: 'Barcelona Trolls 🔵🔴', text: "Santa checked Barcelona's balance sheet and decided to leave the presents at the North Pole!" },
+            { id: 196, tone: 'football', club: 'barca', toneLabel: 'Barcelona Trolls 🔵🔴', text: "May your team play beautiful football and may your finances finally stop playing hide and seek!" },
+            { id: 197, tone: 'football', club: 'barca', toneLabel: 'Barcelona Trolls 🔵🔴', text: "Merry Christmas, Barca fan! Remember, possession is nine-tenths of the law, but it doesn't automatically pay the bills!" },
+            { id: 198, tone: 'football', club: 'barca', toneLabel: 'Barcelona Trolls 🔵🔴', text: "Your Christmas wish list must include a new striker, a financial miracle and another La Masia superstar!" },
+            { id: 199, tone: 'football', club: 'barca', toneLabel: 'Barcelona Trolls 🔵🔴', text: "Happy New Year! May your club finally register all its players without needing a Christmas miracle!" },
+            { id: 200, tone: 'football', club: 'barca', toneLabel: 'Barcelona Trolls 🔵🔴', text: "Barcelona fans, enjoy Christmas. At least your club's history is richer than its current financial situation!" },
+
+            // 11. Bayern Munich Trolls 🔴⚪
+            { id: 201, tone: 'football', club: 'bayern', toneLabel: 'Bayern Munich Trolls 🔴⚪', text: "Merry Christmas, Bayern fan! May Santa bring you another Bundesliga title. We know you don't like sharing!" },
+            { id: 202, tone: 'football', club: 'bayern', toneLabel: 'Bayern Munich Trolls 🔴⚪', text: "Dear Bayern fan, your Christmas wish is simple: another domestic title and a little competition. Just a little!" },
+            { id: 203, tone: 'football', club: 'bayern', toneLabel: 'Bayern Munich Trolls 🔴⚪', text: "May your Christmas be as comfortable as Bayern's annual Bundesliga title celebrations!" },
+            { id: 204, tone: 'football', club: 'bayern', toneLabel: 'Bayern Munich Trolls 🔴⚪', text: "Merry Christmas! Santa has checked the Bundesliga and discovered Bayern are already wrapping up another title!" },
+            { id: 205, tone: 'football', club: 'bayern', toneLabel: 'Bayern Munich Trolls 🔴⚪', text: "Bayern fans don't need Christmas presents. They just wait for the Bundesliga trophy to arrive like an annual subscription!" },
+            { id: 206, tone: 'football', club: 'bayern', toneLabel: 'Bayern Munich Trolls 🔴⚪', text: "May your New Year bring another title, another goal fest and another season of making the Bundesliga look predictable!" },
+            { id: 207, tone: 'football', club: 'bayern', toneLabel: 'Bayern Munich Trolls 🔴⚪', text: "Santa asked Bayern what they wanted for Christmas. They said: \"Can we have the Bundesliga again?\"" },
+            { id: 208, tone: 'football', club: 'bayern', toneLabel: 'Bayern Munich Trolls 🔴⚪', text: "Merry Christmas! Bayern's biggest Christmas tradition isn't exchanging gifts. It's reminding everyone who's boss in Germany!" },
+            { id: 209, tone: 'football', club: 'bayern', toneLabel: 'Bayern Munich Trolls 🔴⚪', text: "May your team finally conquer Europe again. Domestic trophies are beginning to look like routine Christmas decorations!" },
+            { id: 210, tone: 'football', club: 'bayern', toneLabel: 'Bayern Munich Trolls 🔴⚪', text: "Happy New Year, Bayern fan! May you enjoy another season of domestic dominance and hopefully a little more European drama!" }
         ];
 
         function formatHolidayMsg(text, recipientName) {
@@ -4547,6 +4807,7 @@
 
           <label style="margin-top:10px">1-Tap Message Vibe</label>
           <div class="qc-chips" id="qcToneChips">
+            <button type="button" class="qc-chip" data-tone="football">⚽ Football Troll</button>
             <button type="button" class="qc-chip" data-tone="funny">😂 Funny</button>
             <button type="button" class="qc-chip" data-tone="spiritual">✝️ Religious</button>
             <button type="button" class="qc-chip" data-tone="ceo">👔 To CEO</button>
@@ -5264,6 +5525,7 @@
 
             // Trending Now Quick-Launch Presets
             const TRENDING_PRESETS = {
+                football: { design: 'santa', tone: 'football', vibe: '😂 Chaotic Good', song: 'xmasrap', ps: 'P.S. Still no trophy next year either 😂⚽' },
                 roast: { design: 'santa', tone: 'funny', vibe: '😂 Chaotic Good', song: 'xmasrap', ps: 'P.S. You still owe me jollof 😂' },
                 ceo: { design: 'goldgala', tone: 'ceo', vibe: '💼 Boss Level', song: 'funkorama', ps: 'P.S. Grateful for your leadership this year!' },
                 blessing: { design: 'candlelight', tone: 'spiritual', vibe: '🙏 Highly Favoured', song: 'carefree', ps: 'P.S. Praying for your biggest year yet!' },
@@ -5461,9 +5723,70 @@
                 renderRecents();
             });
 
+            // Dedicated Football Banter & Club Trolls Section Controller
+            const fbPillsEl = document.getElementById('fbPills');
+            const fbGridEl = document.getElementById('fbGrid');
+            let activeClub = 'all';
+
+            function applyFootballTroll(item) {
+                if (!item) return;
+                messageEl.value = formatHolidayMsg(item.text, recipientEl.value);
+                state.vibe = '😂 Chaotic Good';
+                state.song = 'xmasrap';
+                songSelect.value = 'xmasrap';
+                syncChips();
+                updateLivePreview();
+                FX.burst(window.innerWidth * 0.5, 260, 40);
+                showToast(`⚽ Loaded ${item.toneLabel} (#${item.id - 130})!`);
+                if (isMobileWizard()) setWizardStep(2);
+                recipientEl.focus();
+            }
+
+            function renderFootballSection() {
+                if (!fbPillsEl || !fbGridEl) return;
+                fbPillsEl.innerHTML = FOOTBALL_CLUBS.map(c => `
+                    <button type="button" class="fb-pill ${c.id === activeClub ? 'active' : ''}" data-club="${c.id}">${c.label}</button>
+                `).join('');
+                fbPillsEl.querySelectorAll('.fb-pill').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeClub = btn.dataset.club;
+                        renderFootballSection();
+                    });
+                });
+
+                const list = HOLIDAY_MESSAGES_100.filter(m => m.tone === 'football' && (activeClub === 'all' || m.club === activeClub));
+                fbGridEl.innerHTML = list.map(m => `
+                    <button type="button" class="fb-card" data-fbid="${m.id}">
+                        <div>
+                            <div class="fb-card-top">
+                                <span>${escapeHtml(m.toneLabel)}</span>
+                                <span>#${m.id - 130}</span>
+                            </div>
+                            <p class="fb-card-text" style="margin-top:6px">${escapeHtml(formatHolidayMsg(m.text, recipientEl.value))}</p>
+                        </div>
+                        <span class="fb-use">Use on card →</span>
+                    </button>
+                `).join('');
+                fbGridEl.querySelectorAll('.fb-card').forEach(card => {
+                    card.addEventListener('click', () => {
+                        const item = HOLIDAY_MESSAGES_100.find(x => x.id === Number(card.dataset.fbid));
+                        applyFootballTroll(item);
+                    });
+                });
+            }
+
+            const fbRandomBtn = document.getElementById('fbRandomBtn');
+            if (fbRandomBtn) {
+                fbRandomBtn.addEventListener('click', () => {
+                    const pool = HOLIDAY_MESSAGES_100.filter(m => m.tone === 'football' && (activeClub === 'all' || m.club === activeClub));
+                    applyFootballTroll(pool[Math.floor(Math.random() * pool.length)]);
+                });
+            }
+
             // Initial render
             renderTemplates();
             selectTemplate('classic', true);
+            renderFootballSection();
             renderRecents();
         }
     </script>
