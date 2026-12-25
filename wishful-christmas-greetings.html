@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wishful — Share a little joy</title>
+<style>
+:root{--ink:#202b27;--muted:#718078;--cream:#faf8f2;--green:#174b3c;--red:#b94d46;--gold:#c59a51;--line:#e9e5da}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid var(--line);background:#fff}
+.logo{font-family:Georgia,serif;font-size:25px;font-weight:bold;letter-spacing:-1px;color:var(--green)}.logo span{color:var(--red)}
+.topnote{font-size:13px;color:var(--muted)}
+main{max-width:1120px;margin:54px auto;padding:0 24px}
+.hero{text-align:center;margin-bottom:38px}.eyebrow{text-transform:uppercase;letter-spacing:3px;color:var(--red);font-size:11px;font-weight:700}
+h1{font:clamp(38px,6vw,62px)/1.06 Georgia,serif;letter-spacing:-1.8px;margin:13px 0}.hero p{color:var(--muted);font-size:16px;margin:12px auto;max-width:540px;line-height:1.6}
+.layout{display:grid;grid-template-columns:1fr 390px;gap:34px;align-items:start}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 16px}.section-head h2{font:25px Georgia,serif;margin:0}.section-head small{color:var(--muted)}
+.templates{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.template{border:2px solid transparent;border-radius:16px;padding:0;background:#fff;overflow:hidden;text-align:left;cursor:pointer;transition:.2s;box-shadow:0 4px 18px #24372a0a}
+.template:hover{transform:translateY(-3px);box-shadow:0 10px 24px #24372a12}.template.selected{border-color:var(--green)}
+.art{height:174px;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;padding:18px}
+.art:before,.art:after{content:"✦";position:absolute;font-size:26px;opacity:.55}.art:before{top:15px;left:18px}.art:after{bottom:13px;right:20px}
+.art .greeting{font:27px/1.1 Georgia,serif;max-width:210px;position:relative;z-index:1}.art .sub{font:10px sans-serif;letter-spacing:2px;text-transform:uppercase;display:block;margin-top:12px}
+.classic{background:radial-gradient(circle at 50% 45%,#f8e8c7,#e6c58e);color:#694b2a}.forest{background:linear-gradient(145deg,#0e382e,#1e6550);color:#f8e9c8}.berry{background:linear-gradient(135deg,#6c1f2e,#a8474e);color:#fff0dc}.snow{background:linear-gradient(145deg,#dcebf0,#f8fbfa);color:#234957}.midnight{background:linear-gradient(145deg,#111d3c,#293e68);color:#f6e6b8}.minimal{background:#f2eee4;color:#34483c}
+.template-label{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:650}.template-label span:last-child{color:var(--muted);font-weight:400;font-size:11px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:23px;box-shadow:0 10px 35px #27382b0a;position:sticky;top:20px}
+.panel h2{font:25px Georgia,serif;margin:0 0 6px}.panel>p{font-size:13px;color:var(--muted);margin:0 0 22px;line-height:1.5}
+label{display:block;font-size:12px;font-weight:700;margin:15px 0 7px;color:#3c4b43}
+input,textarea{width:100%;border:1px solid #deded5;border-radius:10px;padding:12px 13px;font:14px inherit;color:var(--ink);background:#fff;outline:none}
+input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #174b3c12}textarea{resize:vertical;min-height:75px;line-height:1.5}
+.music{display:flex;align-items:center;justify-content:space-between;background:#f6f5ef;border-radius:11px;padding:12px;margin-top:17px}.music strong{font-size:13px}.music small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.toggle{border:0;border-radius:20px;background:var(--green);color:white;padding:8px 13px;font-size:12px;cursor:pointer}
+.primary{width:100%;border:0;border-radius:11px;padding:14px;background:var(--green);color:white;font-weight:700;font-size:14px;margin-top:18px;cursor:pointer}.primary:hover{background:#103c30}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin:12px 2px 0}
+.result{display:none;margin-top:16px;padding:14px;border:1px solid #dce8df;border-radius:12px;background:#f5faf6}.result.show{display:block}.result strong{font-size:13px}.shareurl{font-size:11px;color:var(--green);word-break:break-all;margin:8px 0 12px}.copy{border:1px solid #cddbd0;border-radius:8px;padding:8px 11px;background:white;color:var(--green);font-weight:700;cursor:pointer;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:45px 20px 28px}
+@media(max-width:850px){main{margin:38px auto}.layout{grid-template-columns:1fr}.panel{position:static}.templates{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){header{padding:0 20px}.topnote{font-size:11px}.templates{gap:10px}.art{height:145px}.art .greeting{font-size:23px}.template-label{padding:10px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="logo">wishful<span>.</span></div><div class="topnote">A little message. A lot of joy.</div></header>
+<main>
+ <section class="hero"><div class="eyebrow">The season of giving</div><h1>Make their season<br>feel a little brighter.</h1><p>Choose a beautiful Christmas or New Year card, add someone's name, and send them a personal greeting they can open and enjoy.</p></section>
+ <div class="layout">
+  <section>
+   <div class="section-head"><h2>Choose a greeting</h2><small>6 thoughtful designs</small></div>
+   <div class="templates" id="templates">
+    <button class="template selected" data-id="classic"><div class="art classic"><div class="greeting">Merry<br>Christmas<span class="sub">With love & warmth</span></div></div><div class="template-label">Golden Christmas <span>Christmas</span></div></button>
+    <button class="template" data-id="forest"><div class="art forest"><div class="greeting">Season's<br>Greetings<span class="sub">Peace · Joy · Love</span></div></div><div class="template-label">Evergreen Wishes <span>Christmas</span></div></button>
+    <button class="template" data-id="berry"><div class="art berry"><div class="greeting">Joy to the<br>World<span class="sub">A wonderful Christmas</span></div></div><div class="template-label">Holiday Cheer <span>Christmas</span></div></button>
+    <button class="template" data-id="snow"><div class="art snow"><div class="greeting">Warm wishes<br>for you<span class="sub">A season of wonder</span></div></div><div class="template-label">Winter Wishes <span>Christmas</span></div></button>
+    <button class="template" data-id="midnight"><div class="art midnight"><div class="greeting">Hello,<br>New Year!<span class="sub">New hopes · New beginnings</span></div></div><div class="template-label">Midnight Celebration <span>New Year</span></div></button>
+    <button class="template" data-id="minimal"><div class="art minimal"><div class="greeting">A bright year<br>ahead<span class="sub">Make it beautiful</span></div></div><div class="template-label">Fresh Beginnings <span>New Year</span></div></button>
+   </div>
+  </section>
+  <aside class="panel">
+   <h2>Make it personal</h2><p>Your greeting will be made just for the person you're thinking of.</p>
+   <label for="recipient">Who are you wishing?</label><input id="recipient" maxlength="45" placeholder="e.g. Ama, Dad, My dear friend">
+   <label for="sender">Your name</label><input id="sender" maxlength="45" placeholder="Your name">
+   <label for="message">Add a personal message <span style="font-weight:400;color:#89948d">(optional)</span></label><textarea id="message" maxlength="220" placeholder="Wishing you love, laughter and beautiful memories..."></textarea>
+   <div class="music" style="display:block"><div style="display:flex;justify-content:space-between;align-items:center"><div><strong>Background music</strong><small>Stream a Christmas classic</small></div><button class="toggle" id="musicBtn">♫ Play</button></div><select id="songSelect" style="width:100%;margin-top:10px;border:1px solid #deded5;border-radius:8px;padding:9px;background:white;color:#34483c;font-size:12px"><option value="wewish">We Wish You a Merry Christmas</option><option value="silent">Silent Night</option><option value="jingle">Jingle Bells</option></select></div><audio id="christmasAudio" preload="none" loop></audio>
+   <button class="primary" id="create">Create my greeting link ↗</button>
+   <div class="result" id="result"><strong>Your personal greeting is ready!</strong><div class="shareurl" id="url"></div><button class="copy" id="copy">Copy link</button></div>
+   <div class="note">The recipient opens your link to see their greeting. Music starts when they press play, so it works with browser audio settings.</div>
+  </aside>
+ </div>
+</main>
+<footer>Made with a little extra joy · wishful.</footer>
+<script>
+const templates=[...document.querySelectorAll('.template')];let selected='classic';
+templates.forEach(t=>t.addEventListener('click',()=>{templates.forEach(x=>x.classList.remove('selected'));t.classList.add('selected');selected=t.dataset.id;}));
+const encode=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+document.getElementById('create').addEventListener('click',()=>{
+ const recipient=document.getElementById('recipient').value.trim();
+ if(!recipient){document.getElementById('recipient').focus();alert('Please enter the name of the person you want to wish.');return;}
+ const data={to:recipient,from:document.getElementById('sender').value.trim(),message:document.getElementById('message').value.trim(),design:selected};
+ const url=new URL(location.href);url.search='';url.hash='';url.searchParams.set('g',encode(JSON.stringify(data)));
+ document.getElementById('url').textContent=url.href;document.getElementById('result').classList.add('show');
+});
+document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('url').textContent);document.getElementById('copy').textContent='Copied!';}catch(e){document.getElementById('copy').textContent='Select and copy the link';}});
+const params=new URLSearchParams(location.search);
+if(params.has('g')){try{const raw=params.get('g').replace(/-/g,'+').replace(/_/g,'/');const d=JSON.parse(decodeURIComponent(escape(atob(raw))));document.querySelector('main').innerHTML=`<section class="hero" style="margin:8vh auto;max-width:700px"><div class="eyebrow">A little something for you</div><div class="art ${d.design}" style="border-radius:22px;min-height:300px;margin:28px 0"><div class="greeting" style="font-size:clamp(34px,7vw,56px)">Dear ${escapeHtml(d.to)},<br>${d.design==='midnight'||d.design==='minimal'?'Happy New Year!':'Merry Christmas!'}<span class="sub">With warmest wishes</span></div></div><h1 style="font-size:38px">Wishing you joy.</h1><p style="white-space:pre-wrap">${escapeHtml(d.message||'May your days be filled with peace, laughter and wonderful memories.')}</p><p style="color:var(--green);font-family:Georgia,serif;font-size:20px">${d.from?'With love, '+escapeHtml(d.from):'With warm wishes'}</p><button class="primary" style="max-width:220px" onclick="location.href=location.pathname">Create your own greeting</button><div class="music" style="max-width:340px;margin:20px auto;display:block"><div style="display:flex;justify-content:space-between;align-items:center"><div><strong>Christmas music</strong><small>Choose a festive classic</small></div><button class="toggle" id="recipientMusic">♫ Play</button></div><select id="recipientSong" style="width:100%;margin-top:10px;border:1px solid #deded5;border-radius:8px;padding:9px;background:white;color:#34483c;font-size:12px"><option value="wewish">We Wish You a Merry Christmas</option><option value="silent">Silent Night</option><option value="jingle">Jingle Bells</option></select></div><audio id="christmasAudio" preload="none" loop></audio></section>`;document.getElementById('recipientMusic').addEventListener('click',toggleTune);}catch(e){}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const songUrls={
+ wewish:'https://commons.wikimedia.org/wiki/Special:Redirect/file/We_Wish_you_a_Merry_Christmas_%28Kevin_MacLeod_%29_%28ISRC_USUAN1100369%29.oga',
+ silent:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Silent_Night_%28Kevin_MacLeod%29_%28ISRC_USUAN1100075%29.oga',
+ jingle:'https://commons.wikimedia.org/wiki/Special:Redirect/file/Jingle_Bells_%2890bpm%29_%28Kevin_MacLeod%29_%28ISRC_USUAN1100187%29.oga'
+};
+function setupMusic(selectId,buttonId){const select=document.getElementById(selectId),button=document.getElementById(buttonId),audio=document.getElementById('christmasAudio');if(!select||!button||!audio)return;let active=false;function load(){audio.src=songUrls[select.value];audio.load();}select.addEventListener('change',()=>{const wasPlaying=active;audio.pause();active=false;button.textContent='♫ Play';load();if(wasPlaying)play();});async function play(){if(!audio.src)load();try{await audio.play();active=true;button.textContent='Ⅱ Pause';}catch(e){button.textContent='♫ Play';alert('This track could not be streamed right now. Please try another song.');}}button.addEventListener('click',()=>{if(active){audio.pause();active=false;button.textContent='♫ Play';}else play();});audio.addEventListener('ended',()=>{active=false;button.textContent='♫ Play';});load();}
+setupMusic('songSelect','musicBtn');setupMusic('recipientSong','recipientMusic');
+</script>
+</body></html>
